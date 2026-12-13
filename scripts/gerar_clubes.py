@@ -24,6 +24,7 @@ from __future__ import annotations
 
 import csv
 import json
+import unicodedata
 import math
 import re
 import shutil
@@ -441,7 +442,6 @@ def pagina_clube(c: dict, linhas: list[dict], inds: dict, analises: list[dict],
     return f'''---
 title: "{titulo}"
 description: "{desc}"
-pagetitle: "{titulo} · Contas em Campo"
 ---
 
 ```{{=html}}
@@ -498,9 +498,18 @@ pagetitle: "{titulo} · Contas em Campo"
 '''
 
 
+def chave_alfabetica(nome: str) -> str:
+    """Chave de ordenação sem acentos e sem diferença entre maiúsculas e minúsculas."""
+    sem_acento = unicodedata.normalize("NFKD", nome).encode("ascii", "ignore").decode()
+    return sem_acento.casefold()
+
+
 def pagina_indice(clubes: list[dict], lang: str) -> str:
     """Monta a grade de clubes de um idioma."""
     t = TXT[lang]
+    # Ordem alfabética como o leitor espera: sem distinguir maiúsculas e acentos
+    # (Náutico antes de Novorizontino, CRB entre Coritiba e Criciúma).
+    clubes = sorted(clubes, key=lambda c: chave_alfabetica(c["nome"]))
     cartoes = "".join(
         f'<a class="obs-clube-card" href="{c["slug"]}/index.html">'
         f'<span class="obs-medalhao obs-medalhao-p" style="--c1:{c["cor1"]};--c2:{c["cor2"]};--ct:{cor_texto(c["cor1"])}" aria-hidden="true">{c["sigla"]}</span>'

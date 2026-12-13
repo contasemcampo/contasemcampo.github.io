@@ -87,6 +87,13 @@
     return e;
   }
 
+  // Datas ISO (2026-12-13) escritas como no resto do site.
+  const formatoData = new Intl.DateTimeFormat(M.lang === "en" ? "en-US" : "pt-BR",
+    M.lang === "en" ? { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }
+      : { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
+  const data = iso => { const d = new Date(`${iso}T00:00:00Z`); return isNaN(d) ? iso : formatoData.format(d) };
+  // "Receita comparável" vira "receita comparável", mas siglas como AFAC ficam.
+  const minuscula = r => /^\p{Lu}{2}/u.test(r) ? r : r.charAt(0).toLowerCase() + r.slice(1);
   const semAcento = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
   const indicadores = M.temas.flatMap(t => t.itens.map(i => ({ ...i, tema: t.id })));
   const temaDe = campo => M.temas.find(t => t.itens.some(i => i.campo === campo));
@@ -99,12 +106,13 @@
     || indicadores.find(i => i.campo === "receita_rec") || indicadores[0];
   let selecao = (params.get("clubes") || "").split(",").filter(s => clubePorSlug.has(s)).slice(0, MAX_CLUBES)
     .map((slug, i) => ({ slug, slot: i + 1 }));
-  if (!params.get("clubes")) {
-    const ref = indicadores.find(i => i.campo === "receita_rec") || indicador;
-    const ultimo = String(ref.anos[0]);
-    selecao = (ref.ranking[ultimo] || []).slice(0, 3).map((slug, i) => ({ slug, slot: i + 1 }));
-  }
   let ano = Number(params.get("ano")) || null;
+  if (!params.get("clubes")) {
+    // Sem clubes no endereço (atalhos da página inicial, menu): destaca os três
+    // primeiros do próprio indicador, para nunca abrir com clubes sem o número.
+    const anoRef = String(indicador.anos.includes(ano) ? ano : indicador.anos[0]);
+    selecao = (indicador.ranking[anoRef] || []).slice(0, 3).map((slug, i) => ({ slug, slot: i + 1 }));
+  }
 
   // ---------- Esqueleto da página ----------
   const abas = el("div", { class: "obs-temas", role: "tablist" });
@@ -122,7 +130,7 @@
   const selAno = el("select", { "aria-label": T.ano });
   const tituloRanking = el("h3");
   const figRanking = el("figure", { class: "obs-figura" });
-  const versaoTxt = el("span", { class: "obs-ui obs-versao", texto: T.versao(M.versao, M.data) });
+  const versaoTxt = el("span", { class: "obs-ui obs-versao", texto: T.versao(M.versao, data(M.data)) });
   const copiar = el("button", { type: "button", class: "obs-botao", texto: T.copiarLink });
   const relacionadas = el("section", { class: "obs-relacionadas" });
 
@@ -265,7 +273,7 @@
     const lista = M.analises.filter(a => (a.temas || []).includes(indicador.tema))
       .sort((a, b) => b.date.localeCompare(a.date)).slice(0, 5);
     relacionadas.replaceChildren(el("h3", { texto: T.relacionadas }), lista.length
-      ? el("ul", {}, ...lista.map(a => el("li", {}, el("a", { href: a.href, texto: a.title }), " ", el("span", { class: "obs-ui", texto: a.date }))))
+      ? el("ul", {}, ...lista.map(a => el("li", {}, el("a", { href: a.href, texto: a.title }), " ", el("span", { class: "obs-ui", texto: data(a.date) }))))
       : el("p", { class: "obs-vazio", texto: T.nenhumaRelacionada }));
   }
 
@@ -290,7 +298,7 @@
     mostrarSvg(figLinhas, `linhas/${indicador.campo}-${tam}.svg`);
     selAno.replaceChildren(...indicador.anos.map(a => new Option(String(a), String(a))));
     selAno.value = String(ano);
-    tituloRanking.textContent = `${T.ranking(ano)}: ${indicador.rotulo.toLowerCase()}`;
+    tituloRanking.textContent = `${T.ranking(ano)}: ${minuscula(indicador.rotulo)}`;
     mostrarSvg(figRanking, `ranking/${indicador.campo}-${ano}-${tam}.svg`);
     desenharAvisos();
     desenharRelacionadas();

@@ -52,7 +52,7 @@ website:
         aria-label: "Read in English"
   page-footer:
     left: |
-      [Sobre](sobre.html) · [Como analisamos](como-analisamos.html) · [Correções](correcoes.html) · [Glossário](glossario.html) · [Termos de uso](termos.html)
+      [Sobre](/sobre.html) · [Como analisamos](/como-analisamos.html) · [Correções](/correcoes.html) · [Glossário](/glossario.html) · [Termos de uso](/termos.html)
     right: |
       © 2026 Contas em Campo. Achou um erro? [Avise](https://github.com/contasemcampo/contasemcampo.github.io/issues).
 

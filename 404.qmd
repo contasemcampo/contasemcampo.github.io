@@ -1,0 +1,13 @@
+---
+title: "Página não encontrada"
+pagetitle: "Página não encontrada"
+---
+
+O endereço que você abriu não existe ou mudou de lugar.
+
+- [Ir para a página inicial](/index.html)
+- [Ver as análises](/analises/index.html)
+- [Comparar clubes](/compare.html)
+- [Ver a lista de clubes](/clubes/index.html)
+
+*Page not found. [Go to the English home page](/en/index.html).*

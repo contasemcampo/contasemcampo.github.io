@@ -3,6 +3,8 @@ title: "Contas em Campo"
 pagetitle: "Contas em Campo — The money behind Brazilian football"
 page-layout: full
 title-block-banner: false
+# Sem o bloco de título do Quarto: o H1 da página é o da capa abaixo.
+title-block-style: none
 listing:
   id: ultimas
   contents: "analyses/posts"
