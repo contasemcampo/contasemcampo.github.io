@@ -1,7 +1,7 @@
 ---
 title: "Quem compromete mais receita com pessoal"
 description: "Na Série A de 2025, de cada R$ 100 arrecadados pelos clubes, R$ 62 foram para salários, encargos e direito de imagem. Em sete clubes, a conta chegou a R$ 70 ou mais."
-date: 2026-12-15
+date: 2026-12-13
 categories: [Contas dos clubes]
 clubes: [atletico-mg, bahia, santos, fortaleza, flamengo, palmeiras, botafogo]
 temas: [futebol]
