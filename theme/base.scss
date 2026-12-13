@@ -311,3 +311,10 @@ dl.obs-glossario dd { margin: 0.2rem 0 0; max-width: 68ch; }
 .obs-g-serie { fill: none; stroke: var(--obs-chart); stroke-width: 2; }
 .obs-g-area { fill: var(--obs-chart); fill-opacity: 0.12; stroke: none; }
 .obs-tabela-texto th, .obs-tabela-texto td { text-align: left; vertical-align: top; }
+
+// Análises: o mesmo gráfico em duas larguras; o estreito aparece em telas pequenas
+.obs-par .obs-g-estreito { display: none; }
+@media (max-width: 599.98px) {
+  .obs-par .obs-g-largo { display: none; }
+  .obs-par .obs-g-estreito { display: block; }
+}

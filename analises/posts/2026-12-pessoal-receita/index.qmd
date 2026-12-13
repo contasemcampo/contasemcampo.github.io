@@ -1,0 +1,93 @@
+---
+title: "Quem compromete mais receita com pessoal"
+description: "Na Série A de 2025, de cada R$ 100 arrecadados pelos clubes, R$ 62 foram para salários, encargos e direito de imagem. Em sete clubes, a conta chegou a R$ 70 ou mais."
+date: 2026-12-15
+categories: [Contas dos clubes]
+clubes: [atletico-mg, bahia, santos, fortaleza, flamengo, palmeiras, botafogo]
+temas: [futebol]
+base: "1.3.0"
+---
+
+::: {.obs-tres-pontos}
+- Os 20 clubes da Série A gastaram 62% da receita com pessoal em 2025; sete ficaram em 70% ou mais.
+- Somar o direito de imagem lançado fora da linha de pessoal muda a ordem: o Santos sobe do 13º para o 3º lugar.
+- Na Série B, oito de 17 clubes gastaram com pessoal mais do que arrecadaram sem a venda de jogadores.
+:::
+
+Toda temporada termina com a mesma pergunta: quanto custou o elenco? A resposta curta está no balanço, na linha de gastos com pessoal. A resposta útil vem quando esse gasto é dividido pela receita. É a forma mais simples de saber quanto sobra para o resto: estrutura, categorias de base, juros e contratações.
+
+Fiz essa conta para os 20 clubes da Série A de 2025, com as demonstrações do exercício de 2025, as últimas já publicadas. Somei salários, encargos, benefícios e direito de imagem e dividi pela receita comparável, que deixa de fora a venda de jogadores.
+
+No conjunto, os clubes arrecadaram R$ 10,75 bilhões e gastaram R$ 6,64 bilhões com pessoal, o que dá 62%. Metade dos clubes gastou 66% ou mais.
+
+## Quem está no topo
+
+Sete clubes ficaram em 70% ou mais: Atlético-MG (82%), Bahia (79%), Santos (78%), Ceará (77%), Sport (75%), Vasco (71%) e Vitória (70%). No Atlético-MG, sobraram R$ 18 de cada R$ 100 para pagar todo o resto.
+
+**Gráfico 1. Pessoal e direito de imagem sobre a receita, Série A 2025**
+
+{{< include _grafico-ranking.md >}}
+
+Na outra ponta estão RB Bragantino (45%), Mirassol (47%) e Flamengo (50%). O Flamengo teve a maior folha da Série A, R$ 786 milhões, mas também a maior receita, R$ 1,57 bilhão. Folha alta, sozinha, não é problema. O problema é folha alta para a receita que o clube tem.
+
+O gráfico abaixo mostra isso: cada ponto é um clube, e as linhas diagonais marcam 50%, 70% e 100% da receita. Quem está acima da linha de 70% gasta mais do que isso, seja a folha grande ou pequena.
+
+**Gráfico 2. Gasto com pessoal e receita, Série A 2025 (R$ milhões)**
+
+{{< include _grafico-dispersao.md >}}
+
+## O direito de imagem muda a ordem
+
+Parte dos clubes paga uma fatia do salário dos jogadores como direito de imagem. Muitos registram esse valor dentro da linha de pessoal. Outros o colocam numa linha separada.
+
+Quem olha só a linha de pessoal vê o Santos em 57% e o Fortaleza em 46%. O Santos registrou R$ 102 milhões em "direitos de imagem e arena" fora dessa linha, e o Fortaleza, R$ 64 milhões em direito de imagem. Somados, o Santos chega a 78% e sobe do 13º para o 3º lugar. O Fortaleza chega a 69% e sobe do 19º para o 8º.
+
+**Gráfico 3. Posição no ranking sem e com o direito de imagem**
+
+{{< include _grafico-posicoes.md >}}
+
+Por isso, neste texto, o direito de imagem conta como pessoal, esteja onde estiver no balanço.
+
+## Campo e caixa
+
+Os quatro rebaixados de 2025 foram Ceará, Fortaleza, Juventude e Sport. Três deles estão entre os oito que mais comprometeram a receita. Já Flamengo e Palmeiras (57%), os dois primeiros da tabela, estão entre os sete que menos comprometeram.
+
+**Gráfico 4. Posição final no Brasileirão e pessoal sobre receita, 2025**
+
+{{< include _grafico-campo.md >}}
+
+Isso não prova que folha alta derruba um clube. O Bahia terminou em 7º e o Atlético-MG em 11º, mesmo entre os que mais gastaram, e o Juventude caiu gastando 54%. Mostra que a receita pesa tanto quanto o gasto: quem arrecada mais pode pagar mais sem chegar ao limite.
+
+## E se a conta incluir as contratações?
+
+Quando um clube compra um jogador, o valor pago não vira despesa de uma vez. Ele é distribuído ao longo do contrato, na amortização dos direitos de atletas. Somar essa amortização ao pessoal dá o custo do elenco, a conta que regras de sustentabilidade financeira, como as da UEFA e da CBF, costumam limitar.
+
+Nessa conta, possível para 17 dos 20 clubes, três passam de 100%: Bahia (116%), Atlético-MG (107%) e Botafogo (105%). O Botafogo sobe do 9º para o 3º lugar, pois registrou R$ 237 milhões de amortização em 2025, mais de um terço da sua receita comparável.
+
+**Gráfico 5. Custo do elenco sobre a receita, Série A 2025 (17 clubes)**
+
+{{< include _grafico-elenco.md >}}
+
+A venda de jogadores ajuda a fechar essa conta. O Botafogo registrou R$ 746 milhões de receita com negociação de atletas em 2025. Com essa receita no denominador, o pessoal do clube cai de 68% para 32% do que entrou. É dinheiro que entrou de fato, mas que não se repete todo ano na mesma medida.
+
+## Na Série B, a conta não fecha
+
+Dos 17 clubes com dados, oito gastaram com pessoal mais do que arrecadaram sem a venda de jogadores. Nove dos 17 gastaram 96% ou mais.
+
+Parte disso é o preço da queda. O Atlético-GO jogou a Série A em 2024, com 46% da receita em pessoal. Rebaixado, viu a receita cair de R$ 103 milhões para R$ 34 milhões, enquanto a folha subiu de R$ 48 milhões para R$ 56 milhões. Com a venda de jogadores somada à receita, só dois dos 12 clubes com essa informação seguem acima de 100%: América-MG e Chapecoense.
+
+**Gráfico 6. Pessoal sobre a receita, Série B 2025: barra sem a venda de atletas, ponto com ela**
+
+{{< include _grafico-serie-b.md >}}
+
+## O que esses números não mostram
+
+- **Classificação contábil:** o que entra em "pessoal" varia. Alguns clubes incluem o quadro administrativo, outros só o futebol. Premiações, luvas e pagamentos a empresas de atletas às vezes aparecem em outras linhas e ficaram de fora.
+- **Santos:** a demonstração junta direito de imagem e arena numa linha só, de R$ 102 milhões, e não dá para separar as duas partes. Sem essa linha, o clube fica em 57%.
+- **Grêmio e Juventude:** os dois registram o direito de imagem numa linha que mistura federações, prêmios e material esportivo (R$ 111 milhões no Grêmio e R$ 27 milhões no Juventude), e não dá para separar. Os valores deles ficam abaixo do real.
+- **Um ano só:** uma venda grande ou uma folha inchada por rescisões muda o retrato de um ano para o outro.
+- **Regra da CBF:** o sistema de sustentabilidade financeira limita o custo do elenco com um denominador mais largo que o usado aqui, então estes percentuais não dizem quem cumpre a regra.
+
+**Método.** Exercício 2025, 20 clubes da Série A, todos com demonstração anual completa. Pessoal mais o direito de imagem impresso fora da linha de pessoal, dividido pela receita recorrente, sem venda de atletas. Na Série B, 17 clubes; o CRB ficou de fora porque a queda da linha de pessoal, de R$ 31,5 milhões para R$ 0,8 milhão, parece mudança de classificação. A amortização ficou fora do ranking principal porque o dado completo existe para 17 dos 20 clubes.
+
+{{< include ../../_rodape.qmd >}}
