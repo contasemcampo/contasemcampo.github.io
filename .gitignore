@@ -7,6 +7,8 @@
 
 # Gerado no build — nunca versionado neste repositório público
 /dados/
+/graficos/
+/_gerado/
 /clubes/*/
 !/clubes/_textos/
 /en/clubs/*/
@@ -14,3 +16,4 @@
 /_dados_privado/
 /clubes/index.qmd
 /en/clubs/index.qmd
+__pycache__/

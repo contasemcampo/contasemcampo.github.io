@@ -4,14 +4,6 @@ description: "De onde vêm os números, como são conferidos e padronizados, o q
 toc: true
 ---
 
-```{ojs}
-//| echo: false
-lang = "pt"
-base = "dados/"
-versao = d3.json(base + "versao.json")
-indicadoresCsv = d3.csv(base + "indicadores.csv")
-```
-
 Tudo que o portal publica sai das demonstrações financeiras divulgadas pelos próprios clubes: balanço patrimonial, demonstração do resultado, demonstração dos fluxos de caixa, notas explicativas e relatório do auditor independente. Esta página explica o caminho entre o documento e o número que aparece numa análise.
 
 ## Fontes
@@ -31,12 +23,7 @@ Quando o documento do próprio ano não foi localizado mas o balanço do ano seg
 
 O Compare e as páginas de clubes mostram um conjunto escolhido de indicadores, organizado pelas perguntas que um leitor faz. Cada um está definido abaixo. Valores monetários em R$ milhões nominais, sem correção pela inflação.
 
-```{ojs}
-//| echo: false
-Inputs.table(indicadoresCsv.map(d => ({
-  Tema: d.tema_pt, Indicador: d.rotulo_pt, Definição: d.descricao_pt
-})), {rows: 40, layout: "auto"})
-```
+{{< include _gerado/indicadores-pt.qmd >}}
 
 Alguns critérios que valem para todos:
 
@@ -65,10 +52,7 @@ Erros acontecem. Quando um valor publicado muda, a correção entra numa versão
 
 ## Versão da base
 
-```{ojs}
-//| echo: false
-html`<p class="obs-ui">Versão atual: <strong>${versao.versao}</strong>, de ${versao.data}.${versao.doi ? html` DOI do depósito: <a href="https://doi.org/${versao.doi}">${versao.doi}</a>.` : ""}</p>`
-```
+{{< include _gerado/versao-pt.qmd >}}
 
 A base é versionada: MAIOR muda estrutura; MENOR acrescenta clubes, anos ou campos; CORREÇÃO ajusta valores.
 

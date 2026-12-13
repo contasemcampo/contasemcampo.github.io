@@ -3,15 +3,22 @@ project:
   output-dir: _site
   # A versão em inglês é um projeto próprio (en/_quarto.yml), renderizado
   # para _site/en. Ver CLAUDE.md e docs/MANUTENCAO.md no repositório de dados.
-  pre-render: scripts/gerar_clubes.py
+  # Os geradores leem dados/ (só existe na compilação) e escrevem páginas de
+  # clubes, gráficos SVG em graficos/ e trechos em _gerado/.
+  pre-render:
+    - scripts/gerar_clubes.py
+    - scripts/gerar_graficos.py
   render:
     - "*.qmd"
     - "analises/**/*.qmd"
     - "clubes/**/*.qmd"
     - "!clubes/_textos/"
     - "!en/"
+  # dados/ NÃO entra aqui: nenhum arquivo de dados é publicado.
+  # scripts/conferir_site.py derruba a compilação se algum aparecer em _site/.
   resources:
-    - dados/
+    - graficos/
+    - assets/compare.js
     - .nojekyll
 
 lang: pt-BR

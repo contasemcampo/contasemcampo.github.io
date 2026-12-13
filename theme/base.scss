@@ -282,3 +282,32 @@ dl.obs-glossario dd { margin: 0.2rem 0 0; max-width: 68ch; }
 // Acesso à base completa
 .obs-acesso { font-family: "Barlow", system-ui, sans-serif; max-width: 68ch; }
 .obs-acesso p { margin-bottom: 0.7rem; }
+
+// ---------- Gráficos em SVG (gerados na compilação por scripts/svg_graficos.py) ----------
+// Os SVGs só trazem classes; cores e espessuras ficam aqui, para valer no claro e no escuro.
+.obs-grafico { display: block; width: 100%; height: auto; overflow: visible; font-family: "Barlow", sans-serif; }
+.obs-figura { margin: 0.5rem 0 1.5rem; min-height: 120px; }
+.obs-g-grade { stroke: var(--obs-line); stroke-width: 1; }
+.obs-g-zero { stroke: currentColor; stroke-opacity: 0.4; stroke-width: 1; }
+.obs-g-eixo { fill: var(--obs-muted); font-size: 12px; }
+.obs-g-mini .obs-g-eixo { font-size: 11px; }
+// Compare: todos os clubes em cinza; os escolhidos ganham data-slot (1 a 4)
+.obs-g-clube .obs-g-linha { fill: none; stroke: var(--obs-muted); stroke-opacity: 0.28; stroke-width: 1.2; }
+.obs-g-clube:hover .obs-g-linha { stroke-opacity: 0.8; }
+.obs-g-clube .obs-g-pontos, .obs-g-clube .obs-g-nome { display: none; }
+.obs-g-clube[data-slot] .obs-g-linha { stroke: var(--cor); stroke-opacity: 1; stroke-width: 2.4; }
+.obs-g-clube[data-slot] .obs-g-pontos, .obs-g-clube[data-slot] .obs-g-nome { display: inline; }
+.obs-g-nome { fill: currentColor; font-size: 12px; font-weight: 600; }
+.obs-g-ponto { fill: var(--obs-bg); stroke: var(--cor, var(--obs-chart)); stroke-width: 2; }
+.obs-g-ponto.saf { fill: var(--cor, var(--obs-chart)); }
+[data-slot="1"] { --cor: var(--obs-s1); }
+[data-slot="2"] { --cor: var(--obs-s2); }
+[data-slot="3"] { --cor: var(--obs-s3); }
+[data-slot="4"] { --cor: var(--obs-s4); }
+.obs-g-barra rect { fill: var(--obs-muted); fill-opacity: 0.35; }
+.obs-g-barra[data-slot] rect { fill: var(--cor); fill-opacity: 1; }
+.obs-g-barra[data-slot] .obs-g-eixo { fill: currentColor; font-weight: 600; }
+// Páginas de clube: série de um clube
+.obs-g-serie { fill: none; stroke: var(--obs-chart); stroke-width: 2; }
+.obs-g-area { fill: var(--obs-chart); fill-opacity: 0.12; stroke: none; }
+.obs-tabela-texto th, .obs-tabela-texto td { text-align: left; vertical-align: top; }

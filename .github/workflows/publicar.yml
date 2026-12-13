@@ -1,4 +1,11 @@
 # Publica o site no GitHub Pages a cada push na branch main.
+# Em outras branches e em pull requests só compila e confere, sem publicar, e
+# guarda o site compilado como artefato "site-previa" (Actions > execução >
+# Artifacts) para baixar e abrir no computador.
+#
+# Os dados entram só na compilação: viram páginas e gráficos SVG, e
+# scripts/conferir_site.py (chamado pelo construir.sh) derruba o build se
+# algum arquivo de dados for parar em _site/.
 #
 # Este repositório não guarda dados. O recorte público da base vem do
 # repositório privado contasemcampo/dados (pasta data/site), lido com o
@@ -11,6 +18,7 @@ name: Publicar site
 
 on:
   push:
+  pull_request:
     branches: [main]
   workflow_dispatch:
   repository_dispatch:
@@ -22,7 +30,7 @@ permissions:
   id-token: write
 
 concurrency:
-  group: pages
+  group: ${{ github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && 'pages' || format('teste-{0}', github.ref) }}
   cancel-in-progress: true
 
 jobs:
@@ -68,12 +76,22 @@ jobs:
       - name: Gerar páginas e renderizar português e inglês
         run: ./construir.sh
 
+      - name: Guardar a prévia (só fora da main)
+        if: github.ref != 'refs/heads/main' || github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v4
+        with:
+          name: site-previa
+          path: _site
+          retention-days: 7
+
       - uses: actions/upload-pages-artifact@v3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         with:
           path: _site
 
   publicar:
     needs: construir
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     environment:
       name: github-pages

@@ -4,14 +4,6 @@ description: "Where the numbers come from, how they are checked and standardised
 toc: true
 ---
 
-```{ojs}
-//| echo: false
-lang = "en"
-base = "../dados/"
-versao = d3.json(base + "versao.json")
-indicadoresCsv = d3.csv(base + "indicadores.csv")
-```
-
 Everything the portal publishes comes from the financial statements the clubs themselves release: balance sheet, income statement, cash flow statement, notes and the independent auditor's report. This page explains the path from the document to the number that appears in an analysis.
 
 ## Sources
@@ -31,12 +23,7 @@ When the year's own document was not found but the next year's statement carries
 
 Compare and the club pages show a chosen set of indicators, organised by the questions a reader asks. Each is defined below. Monetary values in nominal BRL millions, not adjusted for inflation.
 
-```{ojs}
-//| echo: false
-Inputs.table(indicadoresCsv.map(d => ({
-  Theme: d.tema_en, Indicator: d.rotulo_en, Definition: d.description_en
-})), {rows: 40, layout: "auto"})
-```
+{{< include ../_gerado/indicadores-en.qmd >}}
 
 Criteria that apply throughout:
 
@@ -65,10 +52,7 @@ Errors happen. When a published value changes, the correction goes into a new da
 
 ## Dataset version
 
-```{ojs}
-//| echo: false
-html`<p class="obs-ui">Current version: <strong>${versao.versao}</strong>, ${versao.data}.${versao.doi ? html` Deposit DOI: <a href="https://doi.org/${versao.doi}">${versao.doi}</a>.` : ""}</p>`
-```
+{{< include ../_gerado/versao-en.qmd >}}
 
 Versioning: MAJOR changes structure; MINOR adds clubs, years or fields; PATCH fixes values.
 

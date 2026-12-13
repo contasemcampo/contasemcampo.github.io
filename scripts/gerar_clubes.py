@@ -8,7 +8,10 @@ dados) e escreve:
   análises relacionadas, as fontes e o que ainda falta coletar.
 * ``clubes/index.qmd`` e ``en/clubs/index.qmd`` — a grade de clubes.
 * ``dados/analises.json`` — título, data, editoria, clubes e temas de cada
-  análise publicada, lido pelo Compare e pelas páginas de clubes.
+  análise publicada (só para conferência; não é publicado).
+
+Os minigráficos da seção "Evolução" são SVG desenhados por
+``svg_graficos.serie`` e embutidos no HTML; nenhum dado vai ao navegador.
 
 Um texto editorial opcional por clube, escrito à mão, entra de
 ``clubes/_textos/<slug>.md`` (PT) e ``en/clubs/_texts/<slug>.md`` (EN).
@@ -24,7 +27,13 @@ import json
 import math
 import re
 import shutil
+import sys
 from pathlib import Path
+
+# Permite importar os módulos vizinhos mesmo com python3 -I
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import svg_graficos
 
 RAIZ = Path(__file__).resolve().parents[1]
 DADOS = RAIZ / "dados"
@@ -36,7 +45,7 @@ RETRATO = ["receita_rec", "lucro_liquido", "patrimonio_liq",
 TXT = {
     "pt": {
         "pasta": "clubes", "posts": "analises/posts", "textos": "clubes/_textos",
-        "base_rel": "../../dados/", "compare": "../../compare.html", "como": "../../como-analisamos.html",
+        "compare": "../../compare.html", "como": "../../como-analisamos.html",
         "indice_titulo": "Clubes", "indice_desc": "Um retrato financeiro por clube, com os números publicados nos balanços.",
         "indice_intro": "Cada página reúne o que o clube publicou: receitas, resultado, patrimônio, dívidas e caixa, ano a ano, com as ressalvas que valem para cada número.",
         "saf": "SAF", "associacao": "associação", "ltda": "limitada", "sa_comum": "S.A.",
@@ -47,7 +56,7 @@ TXT = {
         "retrato": lambda ano: f"Retrato de {ano}",
         "retrato_nota": "Último exercício publicado. Valores em R$ milhões nominais.",
         "evolucao": "Evolução",
-        "evolucao_nota": "Ponto cheio: a entidade que publicou era SAF. Ponto vazado: associação ou outra forma jurídica. Passe o mouse para ver o valor.",
+        "evolucao_nota": "Ponto cheio: a entidade que publicou era SAF. Ponto vazado: associação ou outra forma jurídica.",
         "tabela": "Ano a ano",
         "analises": "Análises sobre o clube", "sem_analises": "Ainda não há análise publicada sobre este clube.",
         "fontes": "Fontes e ressalvas",
@@ -88,7 +97,7 @@ TXT = {
     },
     "en": {
         "pasta": "en/clubs", "posts": "en/analyses/posts", "textos": "en/clubs/_texts",
-        "base_rel": "../../../dados/", "compare": "../../compare.html", "como": "../../how-we-analyse.html",
+        "compare": "../../compare.html", "como": "../../how-we-analyse.html",
         "indice_titulo": "Clubs", "indice_desc": "A financial portrait of each club, from the figures published in its statements.",
         "indice_intro": "Each page gathers what the club published: revenue, results, equity, debt and cash, year by year, with the caveats that apply to each figure.",
         "saf": "SAF", "associacao": "association", "ltda": "limited company", "sa_comum": "corporation",
@@ -99,7 +108,7 @@ TXT = {
         "retrato": lambda ano: f"Snapshot of {ano}",
         "retrato_nota": "Latest published financial year. Values in nominal BRL millions.",
         "evolucao": "Over time",
-        "evolucao_nota": "Filled dot: the reporting entity was an SAF. Hollow dot: association or other legal form. Hover for the value.",
+        "evolucao_nota": "Filled dot: the reporting entity was an SAF. Hollow dot: association or other legal form.",
         "tabela": "Year by year",
         "analises": "Analyses about the club", "sem_analises": "No analysis published about this club yet.",
         "fontes": "Sources and caveats",
@@ -411,6 +420,18 @@ def pagina_clube(c: dict, linhas: list[dict], inds: dict, analises: list[dict],
     texto_extra = RAIZ / t["textos"] / f"{c['slug']}.md"
     editorial = texto_extra.read_text(encoding="utf-8").strip() if texto_extra.exists() else ""
 
+    # Minigráficos: SVG desenhado aqui e embutido na página (sem arquivo de dados)
+    anos_clube = [int(l["ano"]) for l in linhas]
+    figs = []
+    for campo in RETRATO:
+        pts = {int(l["ano"]): (numero(l.get(campo, "")), numero(l.get("saf_validada", "")) == 1)
+               for l in linhas if numero(l.get(campo, "")) is not None}
+        if not pts:
+            continue
+        svg = svg_graficos.serie(pts, anos_clube, fmto(campo), lang, f"{rot(campo)}, {c['nome']}")
+        figs.append(f'<figure class="obs-mini"><figcaption>{rot(campo)}</figcaption>{svg}</figure>')
+    minis = f'<div class="obs-mini-grid">{"".join(figs)}</div>'
+
     compare_url = f"{t['compare']}?clubes={c['slug']}&indicador=receita_rec"
     titulo = c["nome"]
     desc = (f"Receitas, resultado, patrimônio, dívidas e caixa do {titulo}, ano a ano, a partir dos balanços publicados."
@@ -444,16 +465,8 @@ pagetitle: "{titulo} · Contas em Campo"
 
 ## {t['evolucao']}
 
-```{{ojs}}
-//| echo: false
-lang = "{lang}"
-base = "{t['base_rel']}"
-clubeAtual = "{c['clube']}"
-```
-
-{{{{< include {'../../_clube_graficos.qmd' if lang == 'pt' else '../../../_clube_graficos.qmd'} >}}}}
-
 ```{{=html}}
+{minis}
 <p class="obs-legenda-saf">{t['evolucao_nota']}</p>
 <p class="obs-acoes"><a class="obs-botao" href="{compare_url}">{t['comparar'](titulo)}</a></p>
 ```

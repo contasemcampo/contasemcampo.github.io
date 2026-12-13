@@ -5,9 +5,11 @@
 #    ao lado (../dados/data/site), copia SEMPRE de lá, para não construir com
 #    um recorte velho. No GitHub Actions a cópia é feita pelo workflow antes
 #    deste script, e nesse caso não há pasta vizinha para sobrescrever nada.
-# 2. Gera as páginas de clubes (PT e EN) a partir de dados/.
+# 2. Gera as páginas de clubes (PT e EN) e os gráficos SVG a partir de dados/.
+#    dados/ só serve à compilação: nada dela vai para _site/.
 # 3. Renderiza o português (raiz) e depois o inglês (en/ -> _site/en).
 #    A ordem importa: a renderização da raiz limpa _site/.
+# 4. Confere que _site/ não entrega nenhum arquivo de dados (falha se entregar).
 set -euo pipefail
 cd "$(dirname "$0")"
 
@@ -21,8 +23,10 @@ elif [ ! -f dados/painel.csv ]; then
 fi
 
 python3 scripts/gerar_clubes.py
+python3 scripts/gerar_graficos.py
 
 quarto render
 quarto render en
 touch _site/.nojekyll
+python3 scripts/conferir_site.py
 echo "Site pronto em _site/ (base $(python3 -c 'import json;print(json.load(open("dados/versao.json"))["versao"])'))"
