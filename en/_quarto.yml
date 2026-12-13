@@ -39,7 +39,7 @@ website:
         aria-label: "Ler em português"
   page-footer:
     left: |
-      [About](/en/about.html) · [How we analyse](/en/how-we-analyse.html) · [Corrections](/en/corrections.html) · [Glossary](/en/glossary.html) · [Terms of use](/en/terms.html)
+      [About](/about.html) · [How we analyse](/how-we-analyse.html) · [Corrections](/corrections.html) · [Glossary](/glossary.html) · [Terms of use](/terms.html)
     right: |
       © 2026 Contas em Campo. Found an error? [Tell us](https://github.com/contasemcampo/contasemcampo.github.io/issues).
 

@@ -12,4 +12,4 @@ listing:
   feed: true
 ---
 
-[Plain-language pieces grounded in the figures the clubs themselves publish. Most are written in Portuguese first ([read them all](/analises/)); selected ones are translated here. Each piece states the dataset version it relies on, what the numbers do not show, and where to check the sources.]{.obs-coluna-intro}
+[Plain-language pieces grounded in the figures the clubs themselves publish. Most are written in Portuguese first ([read them all](https://contasemcampo.github.io/analises/)); selected ones are translated here. Each piece states the dataset version it relies on, what the numbers do not show, and where to check the sources.]{.obs-coluna-intro}
