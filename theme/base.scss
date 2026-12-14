@@ -156,6 +156,8 @@ table { font-variant-numeric: tabular-nums; }
 .obs-clube-card-nome { font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: 1.2rem; line-height: 1.1; }
 .obs-clube-card-anos { font-size: 0.85rem; color: var(--obs-muted); }
 .obs-editorias { color: var(--obs-muted); margin-bottom: 1rem; }
+.obs-editorias a.obs-editoria { white-space: nowrap; }
+.obs-editorias .obs-editoria-vazia { white-space: nowrap; opacity: 0.75; }
 
 // ---------- Análises: rodapé, três pontos, correção ----------
 .obs-rodape-analise { border-top: 1px solid var(--obs-line); margin-top: 2.5rem; padding-top: 1rem; font-size: 0.92rem; color: var(--obs-muted); }

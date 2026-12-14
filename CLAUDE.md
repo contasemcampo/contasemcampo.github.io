@@ -68,6 +68,10 @@ Commit e push: o workflow renderiza e publica. Tradução, se houver, em
 
 Editorias: Contas dos clubes · SAFs e controle · Dinheiro do jogo · Mercado de
 atletas · Dívidas e financiamento · Entenda as contas.
+A linha de editorias da página Análises (PT e EN) é gerada no build a partir
+de `EDITORIAS` em `scripts/gerar_graficos.py`: cada editoria que já tem texto
+vira link que filtra a lista; as outras ficam sem link. Editoria nova ou nome
+em inglês novo se acrescenta ali, com o mesmo nome usado em `categories:`.
 
 ## Construir localmente
 

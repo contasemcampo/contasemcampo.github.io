@@ -11,6 +11,8 @@ escreve:
 * ``_gerado/compare-<lang>.qmd`` — o Compare: o contêiner, o script e um
   índice **sem valores** (temas, indicadores, anos, nomes de clubes, ordem do
   ranking, avisos de comparabilidade e análises relacionadas).
+* ``_gerado/editorias-<lang>.qmd`` — a linha de editorias da página Análises,
+  com link só para as que já têm texto.
 * ``_gerado/indicadores-<lang>.qmd``, ``_gerado/versao-<lang>.qmd`` e
   ``_gerado/erratas-<lang>.qmd`` — tabelas de "Como analisamos" e "Correções".
 
@@ -21,10 +23,12 @@ from __future__ import annotations
 
 import csv
 import json
+import base64
 import shutil
 import sys
 from html import escape
 from pathlib import Path
+from urllib.parse import quote
 
 # Permite importar os módulos vizinhos mesmo com python3 -I
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -188,6 +192,46 @@ def tabela(cab: list[str], linhas: list[list[str]], classe: str = "") -> str:
     return f'<table class="obs-tabela obs-tabela-texto {classe}"><thead><tr>{th}</tr></thead><tbody>{corpo}</tbody></table>'
 
 
+# Editorias da página Análises, na ordem em que aparecem (português, inglês).
+# Os nomes têm de ser os mesmos usados em `categories:` nos posts.
+EDITORIAS = [
+    ("Contas dos clubes", "Club accounts"),
+    ("SAFs e controle", "SAFs and ownership"),
+    ("Dinheiro do jogo", "Money in the game"),
+    ("Mercado de atletas", "Player market"),
+    ("Dívidas e financiamento", "Debt and financing"),
+    ("Entenda as contas", "Understanding the books"),
+]
+
+
+def categoria_codificada(nome: str) -> str:
+    """Codifica uma editoria como o Quarto faz: btoa(encodeURIComponent(nome))."""
+    return base64.b64encode(quote(nome, safe="-_.!~*'()").encode("ascii")).decode("ascii")
+
+
+def linha_editorias(lang: str, analises: list[dict]) -> str:
+    """Linha "Editorias:" da página Análises, com link para cada editoria que já tem texto.
+
+    O link filtra a lista da própria página (mesma ação de clicar na editoria
+    na coluna lateral do Quarto). Editoria sem texto no idioma fica sem link,
+    para não levar a uma lista vazia.
+    """
+    pt = lang == "pt"
+    usadas = {c for a in analises if a["lang"] == lang for c in a["categories"]}
+    partes = []
+    for nome_pt, nome_en in EDITORIAS:
+        nome = nome_pt if pt else nome_en
+        if nome in usadas:
+            partes.append(
+                f'<a href="#category={quote(nome, safe="")}" class="obs-editoria" '
+                f'onclick="if (window.quartoListingCategory) {{ window.quartoListingCategory(\'{categoria_codificada(nome)}\'); return false; }}">'
+                f'{escape(nome)}</a>')
+        else:
+            partes.append(f'<span class="obs-editoria-vazia">{escape(nome)}</span>')
+    rotulo = "Editorias:" if pt else "Sections:"
+    return bloco_html(f'<p class="obs-editorias obs-ui"><strong>{rotulo}</strong> ' + " · ".join(partes) + "</p>")
+
+
 def main() -> None:
     """Gera SVGs e trechos de página nos dois idiomas."""
     if not (DADOS / "painel.csv").exists():
@@ -207,6 +251,7 @@ def main() -> None:
         pt = lang == "pt"
         indice = gerar(lang, painel, inds, clubes, versao, analises)
         (GERADO / f"compare-{lang}.qmd").write_text(pagina_compare(indice), encoding="utf-8")
+        (GERADO / f"editorias-{lang}.qmd").write_text(linha_editorias(lang, analises), encoding="utf-8")
 
         (GERADO / f"indicadores-{lang}.qmd").write_text(bloco_html(tabela(
             ["Tema", "Indicador", "Definição"] if pt else ["Theme", "Indicator", "Definition"],
@@ -235,7 +280,7 @@ def main() -> None:
         (GERADO / f"erratas-{lang}.qmd").write_text(bloco_html(conteudo), encoding="utf-8")
 
     n = sum(1 for _ in GRAFICOS.rglob("*.svg"))
-    print(f"graficos/: {n} SVGs; _gerado/: trechos do Compare, indicadores, versão e erratas")
+    print(f"graficos/: {n} SVGs; _gerado/: trechos do Compare, editorias, indicadores, versão e erratas")
 
 
 if __name__ == "__main__":

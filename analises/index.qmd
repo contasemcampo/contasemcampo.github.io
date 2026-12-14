@@ -15,6 +15,6 @@ listing:
 
 [Textos em linguagem direta, apoiados nos números publicados pelos próprios clubes. Cada análise diz em que versão da base se apoia, o que os números não mostram e onde conferir as fontes.]{.obs-coluna-intro}
 
-::: {.obs-editorias .obs-ui}
-**Editorias:** Contas dos clubes · SAFs e controle · Dinheiro do jogo · Mercado de atletas · Dívidas e financiamento · Entenda as contas
-:::
+<!-- Linha de editorias gerada no build (scripts/gerar_graficos.py, EDITORIAS):
+     cada editoria com texto vira link que filtra esta lista. -->
+{{< include ../_gerado/editorias-pt.qmd >}}
