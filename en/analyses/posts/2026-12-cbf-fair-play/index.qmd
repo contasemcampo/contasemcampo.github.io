@@ -1,0 +1,93 @@
+---
+title: "Who would pass the CBF's financial fair play rules"
+description: "If the CBF's sustainability rules applied to the 2025 accounts, no Série A club would break the 90% limit on squad cost. Short-term debt is a different story."
+date: 2026-12-15
+categories: [Debt and financing]
+clubes: [fortaleza, vasco, gremio, botafogo, santos, bahia, atletico-mg, cruzeiro, flamengo, palmeiras]
+temas: [futebol]
+base: "1.3.0"
+# Link preview: Chart 3 (the three tests) on a 1200 x 630 px card.
+image: previa.png
+image-alt: "Grid with the 20 Série A clubs of 2025 and three tests from the CBF rule; only four clubs are within all three final limits."
+resources: [previa.png]
+---
+
+[Leia em português](../../../../analises/posts/2026-12-fair-play-cbf/index.html)
+
+::: {.obs-tres-pontos}
+- On the CBF's own measure, no Série A club spent more than 90% on its squad in 2025. Five went above the 70% that applies from 2028.
+- Short-term debt weighs more: 9 of 19 clubs were above the 2026 limit of 70%, and 15 above the 45% that applies from 2029.
+- In Série B, seven of 17 clubs went above 90% on squad cost.
+:::
+
+In November 2025 the CBF, Brazil's football confederation, presented its Financial Sustainability System, the financial fair play of Brazilian football, and published the regulations in December. The rule looks at four things: how much a club spends on its squad, how much it owes in the short term, whether it breaks even and whether it pays its debts on time.
+
+The question for this column is simple: if the rule applied to the 2025 financial statements, who would fall short? The answer is a simulation. The statements do not report the figures exactly as the CBF will ask for them, and the rule itself starts out as an educational phase. But the simulation shows where the pressure is.
+
+## What the rule measures
+
+The first test is squad cost: wages, payroll taxes, benefits and the amortisation of player registrations for players and the first-team coaching staff, compared with the club's revenue. The limit is 90% in 2026 and 80% in 2027. From 2028 it falls to 70% in Série A and stays at 80% in Série B.
+
+The CBF's denominator is wider than the one I used in the 13 December column. On top of recurring revenue, it adds the three-year average of the result from player sales and capital contributions from the owners. That favours clubs that sell a lot and SAFs (club companies) that receive money from their controlling shareholders.
+
+The second test is short-term debt: what falls due within 12 months, minus cash, compared with revenue. The limit is 70% in 2026 and falls to 45% from 2029.
+
+The third is break-even: the sum of three years of results cannot show a deficit above BRL 30 million in Série A (or 2.5% of revenue, whichever is larger), unless the owners cover the gap with capital contributions. The fourth, overdue debts to other clubs, employees and the government, does not appear in the financial statements and was left out.
+
+In the first years, enforcement is mainly educational: a club that breaks a limit receives a warning. Sanctions, ranging from fines and withheld revenue to points deductions, apply from the 2027 accounts.
+
+## The squad fits, on the CBF's measure
+
+I ran the numbers for the 20 Série A clubs using their 2025 statements. No one went above 90%. The highest was Fortaleza, at 80%, followed by Vasco (77%), Grêmio (74%), Botafogo (73%) and Santos (73%). These five would be above the 70% limit that applies to Série A in 2028.
+
+**Chart 1. Squad cost over revenue as defined by the CBF rule, Série A 2025**
+
+{{< include _grafico-elenco.md >}}
+
+The hollow dot shows the same calculation using recurring revenue only, without sales or owner funding. The gap between the bar and the dot is the effect of the CBF's denominator. Bahia drops from 116% to 68% because the SAF's owners put in BRL 257 million in 2025. Atlético-MG drops from 107% to 65%, with BRL 105 million in owner funding and an average of BRL 193 million in player sales. Cruzeiro drops from 87% to 69%.
+
+Taken together, the 20 clubs spent BRL 8.68 billion on their squads, 64% of revenue on the CBF's measure.
+
+## The pressure is in short-term debt
+
+Here the picture changes. Of the 19 clubs with a reported cash figure, nine were above 70%, the 2026 limit. Atlético-MG has short-term debts, net of cash, equal to twice its revenue for the year. Botafogo (144%), Sport (115%), São Paulo (105%) and Grêmio (105%) are also above 100%.
+
+**Chart 2. Short-term debt minus cash, over revenue, Série A 2025**
+
+{{< include _grafico-curto.md >}}
+
+At the final limit of 45%, only four clubs would be within it: Palmeiras (35%), Flamengo (26%), RB Bragantino (23%) and Juventude, which has more cash than short-term debt.
+
+## The three tests together
+
+Putting the three numerical tests together, at the final limits, only Flamengo, Palmeiras, RB Bragantino and Juventude would pass all of them. Mirassol passes on squad cost, but the database has neither the club's cash figure nor three years of results.
+
+**Chart 3. Série A 2025 on the CBF's three numerical tests, at the final limits**
+
+{{< include _grafico-placar.md >}}
+
+Fortaleza, Vasco, Botafogo and Santos would be above the limit on all three. On results, ten clubs had a three-year deficit above the tolerance even after counting owner funding. Bahia lost BRL 467 million from 2023 to 2025, but received BRL 447 million in owner funding over the period and so stays within. Atlético-MG received BRL 751 million and did not cover its BRL 1.30 billion loss.
+
+## In Série B, the squad no longer fits
+
+In Série B the problem is the squad. Seven of 17 clubs went above 90% even with sales and owner funding in the denominator: Chapecoense (195%), América-MG (180%), Goiás (168%), Atlético-GO (118%), Avaí (108%), Botafogo-SP (100%) and Vila Nova (91%). The same seven would be above the 80% that applies to Série B from 2027.
+
+**Chart 4. Squad cost over revenue as defined by the CBF rule, Série B 2025**
+
+{{< include _grafico-serie-b.md >}}
+
+Short-term debt is lower in Série B: the median is 38%, against 69% in Série A. Six clubs are above 70%.
+
+## What these numbers do not show
+
+- **A simulation, not a ruling:** the CBF will calculate the figures with information the financial statements do not contain. The percentages here do not say who will be sanctioned.
+- **Who counts in squad cost:** the rule counts players and the first-team coaching staff. In the statements, many clubs' staff costs line includes administrative staff, which makes the figure here higher than the CBF's. Ceará, Sport and Mirassol do not report player amortisation separately, which makes their figure lower.
+- **Player sales:** the rule uses the net result from transfers. I used gross revenue from player sales, averaged over the years available between 2023 and 2025, which makes the denominator larger than the CBF's.
+- **Short-term debt:** I used all current liabilities. The CBF defines its own list of obligations, which may leave out items such as revenue received in advance.
+- **Three-year result:** the rule excludes investment in the academy, women's football and infrastructure, which the statements do not separate. Owner funding only counts when the database records it.
+- **Timetable for the limits:** I follow the CBF Guide published in December 2025. The November presentation gave a different timetable for the squad and debt limits.
+- **Chapecoense:** recurring revenue of BRL 19 million is low for a Série B club and may reflect accounting classification.
+
+**Method.** 2025 financial year, 20 Série A clubs and 17 Série B clubs (CRB was left out, as in the 13 December column). Squad cost: staff costs plus image rights and player amortisation printed outside the staff costs line. Denominator: 2025 recurring revenue, the 2023–2025 average of revenue from player sales and 2025 cash contributions from owners. Short-term debt: current liabilities minus year-end cash, over revenue without owner funding. Result: sum of net results from 2023 to 2025, plus owner funding over the period when the deficit exceeds the tolerance. Rules as set out in the CBF's Guide to the new Financial Sustainability System (December 2025).
+
+{{< include ../../_footer.qmd >}}

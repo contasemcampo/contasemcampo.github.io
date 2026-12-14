@@ -12,6 +12,8 @@ image-alt: "Quadro com os 20 clubes da Série A de 2025 e três testes da regra 
 resources: [previa.png]
 ---
 
+[Read in English](../../../en/analyses/posts/2026-12-cbf-fair-play/index.html)
+
 ::: {.obs-tres-pontos}
 - Pela conta da CBF, nenhum clube da Série A gastou mais de 90% com o elenco em 2025. Cinco passaram dos 70% que valem a partir de 2028.
 - A dívida de curto prazo pesa mais: 9 de 19 clubes ficaram acima do limite de 70% de 2026, e 15 acima dos 45% que valem em 2029.
