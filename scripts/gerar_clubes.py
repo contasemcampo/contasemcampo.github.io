@@ -23,6 +23,7 @@ argumentos. Todos os números da página vêm de ``dados/``; nenhum é digitado.
 from __future__ import annotations
 
 import csv
+import html
 import json
 import unicodedata
 import math
@@ -30,6 +31,7 @@ import re
 import shutil
 import sys
 from pathlib import Path
+from urllib.parse import quote
 
 # Permite importar os módulos vizinhos mesmo com python3 -I
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -42,6 +44,18 @@ DADOS = RAIZ / "dados"
 # Campos do retrato financeiro, na ordem em que aparecem.
 RETRATO = ["receita_rec", "lucro_liquido", "patrimonio_liq",
            "divida_identificada_total", "caixa_final", "pessoal"]
+
+# Indicadores que já estão no Compare e entram numa tabela própria na página
+# do clube, com a fórmula de ``indicadores.csv`` logo abaixo.
+INDICADORES_CLUBE = ["intensidade_pessoal", "liquidez_corrente", "alavancagem_financeira"]
+
+# Situações de ``reapresentacao_status`` em que o balanço do ano seguinte
+# trouxe valores diferentes para o ano (reapresentados, com ou sem aviso, ou
+# reclassificados sem divulgação). A página mostra sempre o valor original.
+REAPRESENTADO = {"reapresentado_declarado", "reapresentado_parcialmente_declarado",
+                 "reclassificacao_nao_divulgada"}
+
+ISSUES_NOVA = "https://github.com/contasemcampo/contasemcampo.github.io/issues/new?title="
 
 TXT = {
     "pt": {
@@ -60,13 +74,25 @@ TXT = {
         "evolucao_nota": "Ponto cheio: a entidade que publicou era SAF. Ponto vazado: associação ou outra forma jurídica.",
         "tabela": "Ano a ano",
         "analises": "Análises sobre o clube", "sem_analises": "Ainda não há análise publicada sobre este clube.",
-        "fontes": "Fontes e ressalvas",
+        "fontes": "Fontes e limitações",
         "col": {"ano": "Ano", "entidade": "Entidade", "divisao": "Divisão", "auditor": "Auditor",
-                "ressalva": "Ressalva", "fonte": "Fonte", "parcial": "Ano parcial", "decisao": "Ajuste"},
+                "ressalva": "Limitação", "fonte": "Fonte", "parcial": "Ano parcial", "decisao": "Ajuste"},
+        "limitacao_retrato": "limitação da fonte registrada",
+        "cobertura": lambda faixa: f"Na base: {faixa}",
+        "cobertura_falta": lambda anos: ("falta " if len(anos) == 1 else "faltam ") + ", ".join(map(str, anos)),
+        "erro_link": "Achou um número errado nesta página?",
+        "erro_acao": "Avise",
+        "erro_titulo": lambda n: f"Página do clube: {n}",
+        "falta_titulo": lambda n: f"Demonstração que falta: {n}",
+        "reapres_nota": "† O balanço do ano seguinte reapresentou ou reclassificou valores deste ano. A tabela mostra os valores publicados originalmente.",
+        "reapres_rotulo": "valores reapresentados ou reclassificados no balanço seguinte",
+        "indicadores": "Indicadores",
+        "rolagem": lambda titulo: f"{titulo} (role para o lado para ver todas as colunas)",
         "sim": "sim", "nao": "não", "nd": "não identificado",
-        "fontes_nota": "Fonte: de onde os valores do ano foram lidos — o balanço do próprio ano, a coluna comparativa do balanço seguinte ou uma publicação resumida. Ajuste: algum valor passou por decisão metodológica registrada.",
+        "fontes_nota": "Fonte: de onde os valores do ano foram lidos — o balanço do próprio ano, a coluna comparativa do balanço seguinte ou uma publicação resumida. Limitação: a base registrou alguma limitação da fonte que atinge o ano (por exemplo, o balanço seguinte ainda não foi lido para conferir reapresentações); não é a opinião do auditor. Ajuste: algum valor passou por decisão metodológica registrada.",
         "falta": "O que ainda falta",
-        "falta_txt": lambda anos: f"O clube disputou Série A, B, C ou D em {', '.join(map(str, anos))}, mas não localizamos demonstrações financeiras desses exercícios. Se você souber onde estão, avise.",
+        "falta_txt": lambda anos: f"O clube disputou Série A, B, C ou D em {', '.join(map(str, anos))}, mas não localizamos demonstrações financeiras desses exercícios. Se você souber onde estão,",
+        "falta_acao": "avise",
         "falta_nada": "Todos os exercícios em que o clube disputou Série A, B, C ou D estão na base.",
         "paralela": "A outra entidade do clube",
         "paralela_intro": {
@@ -112,13 +138,25 @@ TXT = {
         "evolucao_nota": "Filled dot: the reporting entity was an SAF. Hollow dot: association or other legal form.",
         "tabela": "Year by year",
         "analises": "Analyses about the club", "sem_analises": "No analysis published about this club yet.",
-        "fontes": "Sources and caveats",
+        "fontes": "Sources and limitations",
         "col": {"ano": "Year", "entidade": "Entity", "divisao": "Division", "auditor": "Auditor",
-                "ressalva": "Qualified", "fonte": "Source", "parcial": "Partial year", "decisao": "Adjusted"},
+                "ressalva": "Limitation", "fonte": "Source", "parcial": "Partial year", "decisao": "Adjusted"},
+        "limitacao_retrato": "source limitation recorded",
+        "cobertura": lambda faixa: f"In the dataset: {faixa}",
+        "cobertura_falta": lambda anos: "missing " + ", ".join(map(str, anos)),
+        "erro_link": "Found a wrong figure on this page?",
+        "erro_acao": "Tell us",
+        "erro_titulo": lambda n: f"Club page: {n}",
+        "falta_titulo": lambda n: f"Missing statement: {n}",
+        "reapres_nota": "† The following year's statements restated or reclassified figures for this year. The table shows the figures as originally published.",
+        "reapres_rotulo": "figures restated or reclassified in the following year's statements",
+        "indicadores": "Ratios",
+        "rolagem": lambda titulo: f"{titulo} (scroll sideways to see every column)",
         "sim": "yes", "nao": "no", "nd": "not identified",
-        "fontes_nota": "Source: where the year's figures were read from — the year's own statement, the comparative column of the next statement, or a summary publication. Adjusted: at least one value went through a recorded methodological decision.",
+        "fontes_nota": "Source: where the year's figures were read from — the year's own statement, the comparative column of the next statement, or a summary publication. Limitation: the dataset records a source limitation affecting the year (for example, the next statement has not yet been read to check for restatements); it is not the auditor's opinion. Adjusted: at least one value went through a recorded methodological decision.",
         "falta": "What is still missing",
-        "falta_txt": lambda anos: f"The club played Série A, B, C or D in {', '.join(map(str, anos))}, but we have not located financial statements for those years. If you know where they are, let us know.",
+        "falta_txt": lambda anos: f"The club played Série A, B, C or D in {', '.join(map(str, anos))}, but we have not located financial statements for those years. If you know where they are,",
+        "falta_acao": "let us know",
         "falta_nada": "Every year in which the club played Série A, B, C or D is in the dataset.",
         "paralela": "The club's other entity",
         "paralela_intro": {
@@ -195,6 +233,22 @@ def fmt(v: float | None, formato: str, lang: str) -> str:
                 else f"&lt; {t['moeda']} 1 {t['mi']}")
     sinal = "-" if v < 0 and inteiro > 0 else ""
     return f"{sinal}{t['moeda']} {n(inteiro, 0)} {t['mi']}"
+
+
+def rolagem(tabela: str, rotulo: str) -> str:
+    """Envolve uma tabela num contêiner que rola para o lado em telas estreitas.
+
+    Sem isso, tabelas largas empurram a página inteira para fora da tela no
+    celular. O contêiner recebe foco pelo teclado e um rótulo para leitores de
+    tela, como pedem as regras de acessibilidade para regiões roláveis.
+    """
+    return (f'<div class="obs-tabela-rolagem" role="region" tabindex="0" '
+            f'aria-label="{html.escape(rotulo, quote=True)}">{tabela}</div>')
+
+
+def link_issue(titulo: str) -> str:
+    """Endereço para abrir um aviso no GitHub com o título já preenchido."""
+    return ISSUES_NOVA + quote(titulo)
 
 
 def front_matter(arquivo: Path) -> dict:
@@ -319,13 +373,15 @@ def bloco_alem(mods: list[dict], n_clubes_tr: int, lang: str) -> str:
             cels += f"<td>{ops(m, 'receita')}</td><td>{ops(m, 'aquisicao')}</td>"
         corpo += f"<tr>{cels}</tr>"
     notas = t["alem_nota_fem"] + (" " + t["alem_nota_tr"](n_clubes_tr) if tem_tr else "")
+    tabela_alem = rolagem(f'<table class="obs-tabela obs-alem"><thead><tr>{cab}</tr></thead>'
+                          f'<tbody>{corpo}</tbody></table>', t["rolagem"](t["alem"]))
     return f'''
 ## {t["alem"]}
 
 {t["alem_intro"]}
 
 ```{{=html}}
-<table class="obs-tabela obs-alem"><thead><tr>{cab}</tr></thead><tbody>{corpo}</tbody></table>
+{tabela_alem}
 <p class="obs-indicador-nota">{notas}</p>
 ```
 '''
@@ -381,19 +437,47 @@ def pagina_clube(c: dict, linhas: list[dict], inds: dict, analises: list[dict],
     if re.search("comparativ", str(ultimo.get("fonte_exercicio", "")), re.I):
         notas.append(t["fonte_comparativa"])
     if ultimo.get("tem_ressalva") == "S":
-        notas.append(t["col"]["ressalva"])
+        notas.append(t["limitacao_retrato"])
     nota_retrato = t["retrato_nota"] + (f" ({'; '.join(notas)}.)" if notas else "")
 
     # Tabela ano a ano com os campos do retrato
     campos_tab = [cp for cp in RETRATO if any(numero(l.get(cp, "")) is not None for l in linhas)]
     cab = "".join(f"<th>{rot(cp)}</th>" for cp in campos_tab)
     corpo = ""
+    tem_reapres = False
     for l in linhas:
         cels = "".join(f"<td>{fmt(numero(l.get(cp, '')), fmto(cp), lang)}</td>" for cp in campos_tab)
-        corpo += f"<tr><th>{l['ano']}</th>{cels}</tr>"
-    tabela = f'<table class="obs-tabela"><thead><tr><th>{t["col"]["ano"]}</th>{cab}</tr></thead><tbody>{corpo}</tbody></table>'
+        marca = ""
+        if l.get("reapresentacao_status") in REAPRESENTADO:
+            tem_reapres = True
+            marca = (f'<span class="obs-marca" aria-hidden="true">†</span>'
+                     f'<span class="visually-hidden"> ({t["reapres_rotulo"]})</span>')
+        corpo += f"<tr><th>{l['ano']}{marca}</th>{cels}</tr>"
+    tabela = rolagem(f'<table class="obs-tabela"><thead><tr><th>{t["col"]["ano"]}</th>{cab}</tr></thead>'
+                     f'<tbody>{corpo}</tbody></table>', t["rolagem"](t["tabela"]))
+    if tem_reapres:
+        tabela += f'\n<p class="obs-indicador-nota">{t["reapres_nota"]}</p>'
 
-    # Fontes e ressalvas, ano a ano
+    # Indicadores que o Compare já mostra, com a fórmula de indicadores.csv
+    campos_ind = [cp for cp in INDICADORES_CLUBE
+                  if cp in inds and any(numero(l.get(cp, "")) is not None for l in linhas)]
+    tabela_ind = ""
+    if campos_ind:
+        cab_i = "".join(f"<th>{rot(cp)}</th>" for cp in campos_ind)
+        corpo_i = "".join(
+            f"<tr><th>{l['ano']}</th>"
+            + "".join(f"<td>{fmt(numero(l.get(cp, '')), fmto(cp), lang)}</td>" for cp in campos_ind)
+            + "</tr>" for l in linhas)
+        chave_desc = "descricao_pt" if lang == "pt" else "description_en"
+        formulas = " ".join(f"{rot(cp)}: {inds[cp][chave_desc].rstrip('.')}." for cp in campos_ind)
+        tabela_ind = (rolagem(f'<table class="obs-tabela"><thead><tr><th>{t["col"]["ano"]}</th>{cab_i}</tr></thead>'
+                              f'<tbody>{corpo_i}</tbody></table>', t["rolagem"](t["indicadores"]))
+                      + f'\n<p class="obs-indicador-nota">{html.escape(formulas)}</p>')
+
+    bloco_ind = (f"### {t['indicadores']}\n\n```{{=html}}\n{tabela_ind}\n```\n"
+                 if tabela_ind else "")
+
+    # Fontes e limitações, ano a ano
     def fonte(l: dict) -> str:
         f = str(l.get("fonte_exercicio", "") or "")
         if re.search("comparativ", f, re.I):
@@ -408,9 +492,11 @@ def pagina_clube(c: dict, linhas: list[dict], inds: dict, analises: list[dict],
         f"<td>{t['sim'] if str(l.get('exercicio_parcial', '')).startswith('S') else t['nao']}</td>"
         f"<td>{t['sim'] if l.get('tem_decisao') == 'S' else t['nao']}</td></tr>" for l in linhas)
     c_ = t["col"]
-    tabela_fontes = (f'<table class="obs-tabela obs-fontes"><thead><tr><th>{c_["ano"]}</th><th>{c_["entidade"]}</th>'
-                     f'<th>{c_["divisao"]}</th><th>{c_["auditor"]}</th><th>{c_["ressalva"]}</th><th>{c_["fonte"]}</th>'
-                     f'<th>{c_["parcial"]}</th><th>{c_["decisao"]}</th></tr></thead><tbody>{fontes}</tbody></table>')
+    tabela_fontes = rolagem(
+        f'<table class="obs-tabela obs-fontes"><thead><tr><th>{c_["ano"]}</th><th>{c_["entidade"]}</th>'
+        f'<th>{c_["divisao"]}</th><th>{c_["auditor"]}</th><th>{c_["ressalva"]}</th><th>{c_["fonte"]}</th>'
+        f'<th>{c_["parcial"]}</th><th>{c_["decisao"]}</th></tr></thead><tbody>{fontes}</tbody></table>',
+        t["rolagem"](t["fontes"]))
 
     # Análises relacionadas (mesma língua, clube citado)
     rel = sorted([a for a in analises if a["lang"] == lang and c["slug"] in a["clubes"]],
@@ -427,6 +513,7 @@ def pagina_clube(c: dict, linhas: list[dict], inds: dict, analises: list[dict],
         papeis = [r["papel"] for r in par if r.get("papel")]
         intro = t["paralela_intro"].get(papeis[0] if papeis else "", "") if papeis else ""
         cp = t["paralela_col"]
+        rotulo_par = t["rolagem"](t["paralela"])
         linhas_par = "".join(
             f"<tr><th>{r['ano']}</th><td>{r.get('nome_entidade') or '—'}</td>"
             f"<td>{fmt(r.get('receita_rec'), 'rs', lang)}</td>"
@@ -438,15 +525,26 @@ def pagina_clube(c: dict, linhas: list[dict], inds: dict, analises: list[dict],
 {intro}
 
 ```{{=html}}
-<table class="obs-tabela obs-paralela"><thead><tr><th>{cp["ano"]}</th><th>{cp["entidade"]}</th>
+<div class="obs-tabela-rolagem" role="region" tabindex="0" aria-label="{html.escape(rotulo_par, quote=True)}"><table class="obs-tabela obs-paralela"><thead><tr><th>{cp["ano"]}</th><th>{cp["entidade"]}</th>
 <th>{cp["receita"]}</th><th>{cp["divida"]}</th><th>{cp["pl"]}</th></tr></thead>
-<tbody>{linhas_par}</tbody></table>
+<tbody>{linhas_par}</tbody></table></div>
 <p class="obs-indicador-nota">{t["paralela_nota"]}</p>
 ```
 '''
 
     pend = c.get("anos_sem_demonstracao") or []
-    falta = t["falta_txt"](pend) if pend else t["falta_nada"]
+    if pend:
+        falta = (f'{t["falta_txt"](pend)} [{t["falta_acao"]}]'
+                 f'({link_issue(t["falta_titulo"](c["nome"]))}).')
+    else:
+        falta = t["falta_nada"]
+    # Cobertura: período na base e anos que faltam, logo no cabeçalho
+    cobertura = t["cobertura"](periodo(sorted(int(a) for a in c["anos"]), lang))
+    if pend:
+        cobertura += " · " + t["cobertura_falta"](pend)
+    versao_txt = t["versao"](versao["versao"], data_legivel(versao["data"], lang))
+    erro = (f'{t["erro_link"]} <a href="{html.escape(link_issue(t["erro_titulo"](c["nome"])), quote=True)}">'
+            f'{t["erro_acao"]}</a>.')
 
     texto_extra = RAIZ / t["textos"] / f"{c['slug']}.md"
     editorial = texto_extra.read_text(encoding="utf-8").strip() if texto_extra.exists() else ""
@@ -480,6 +578,7 @@ description: "{desc}"
   <div>
     <p class="obs-ui obs-clube-meta">{c['uf']} · {entidade}</p>
     <p class="obs-ui obs-clube-meta"><strong>{t['divisoes']}:</strong> {divisoes}</p>
+    <p class="obs-ui obs-clube-meta">{cobertura} · {versao_txt}</p>
   </div>
 </header>
 ```
@@ -507,6 +606,7 @@ description: "{desc}"
 {tabela}
 ```
 
+{bloco_ind}
 {bloco_par}
 {bloco_alem(mods or [], n_clubes_tr, lang)}
 ## {t['analises']}
@@ -519,7 +619,8 @@ description: "{desc}"
 
 ```{{=html}}
 {tabela_fontes}
-<p class="obs-indicador-nota">{t['fontes_nota']} {t['versao'](versao['versao'], data_legivel(versao['data'], lang))} <a href="{t['como']}">{t['como_link']}</a>.</p>
+<p class="obs-indicador-nota">{t['fontes_nota']} {versao_txt} <a href="{t['como']}">{t['como_link']}</a>.</p>
+<p class="obs-indicador-nota">{erro}</p>
 ```
 
 ## {t['falta']}

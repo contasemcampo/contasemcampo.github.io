@@ -54,6 +54,15 @@ Tudo que é gerado (`dados/`, `graficos/`, `_gerado/`, `clubes/*/index.qmd`,
   (`fmt()` em `scripts/gerar_clubes.py`): "-R$ 79 mi"; valor diferente de
   zero abaixo de meio milhão sai como "< R$ 1 mi" (ou "> -R$ 1 mi").
   Porcentagens e múltiplos seguem com uma ou duas casas.
+- Toda tabela das páginas de clube passa por `rolagem()` em
+  `scripts/gerar_clubes.py`: rola por dentro no celular, sem empurrar a página.
+- Coluna "Limitação" (fontes) e o aviso do Compare vêm de `tem_ressalva`, que é
+  a limitação da fonte registrada na base (ressalvas R01…), **não** a opinião do
+  auditor. Não rotule como "ressalva do auditor".
+- "†" na tabela Ano a ano: o balanço seguinte reapresentou ou reclassificou o
+  ano (`reapresentacao_status`); a página mostra sempre o valor original.
+- Indicadores na página do clube: `INDICADORES_CLUBE`, com a fórmula de
+  `indicadores.csv` embaixo.
 - Para mudar cor ou espessura: `theme/base.scss`, seção "Gráficos em SVG".
   Para mudar textos do Compare: `TEXTOS` em `assets/compare.js`.
 

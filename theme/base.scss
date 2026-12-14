@@ -139,6 +139,13 @@ table { font-variant-numeric: tabular-nums; }
 .obs-tabela th, .obs-tabela td { padding: 0.35rem 0.6rem; border-bottom: 1px solid var(--obs-line); text-align: right; }
 .obs-tabela th:first-child, .obs-tabela td:first-child { text-align: left; }
 .obs-tabela thead th { font-weight: 600; color: var(--obs-muted); vertical-align: bottom; }
+/* Tabelas largas rolam dentro do próprio contêiner, sem empurrar a página para
+   o lado no celular. Os valores não quebram em duas linhas ("R$ 1.232 mi"). */
+.obs-tabela-rolagem { overflow-x: auto; -webkit-overflow-scrolling: touch; margin: 0.5rem 0 1rem; }
+.obs-tabela-rolagem > .obs-tabela { margin: 0; }
+.obs-tabela-rolagem:focus-visible { outline: 2px solid var(--obs-line); outline-offset: 2px; }
+.obs-tabela td { white-space: nowrap; }
+.obs-marca { margin-left: 0.15rem; color: var(--obs-muted); font-weight: 400; }
 .obs-fontes th, .obs-fontes td { text-align: left; white-space: nowrap; }
 .obs-paralela td:nth-child(2) { white-space: normal; min-width: 14rem; text-align: left; }
 .obs-paralela th:nth-child(2) { text-align: left; }

@@ -28,7 +28,7 @@
       aviso: {
         parcial: c => `${c}: ao menos um exercício cobre só parte do ano.`,
         comparativo: c => `${c}: ao menos um ano foi lido da coluna comparativa do balanço seguinte, não do documento do próprio ano.`,
-        ressalva: c => `${c}: ao menos um balanço tem ressalva do auditor.`,
+        ressalva: c => `${c}: ao menos um ano tem limitação da fonte registrada na base (não é a opinião do auditor).`,
         decisao: c => `${c}: ao menos um valor foi ajustado por decisão metodológica (ver Como analisamos).`
       },
       relacionadas: "Análises sobre este tema",
@@ -54,7 +54,7 @@
       aviso: {
         parcial: c => `${c}: at least one financial year covers only part of the year.`,
         comparativo: c => `${c}: at least one year was read from the comparative column of the next statement, not from that year's own document.`,
-        ressalva: c => `${c}: at least one statement carries an auditor's qualification.`,
+        ressalva: c => `${c}: at least one year has a source limitation recorded in the dataset (not the auditor's opinion).`,
         decisao: c => `${c}: at least one value was adjusted by a methodological decision (see How we analyse).`
       },
       relacionadas: "Analyses on this theme",
