@@ -12,6 +12,8 @@ image-alt: "Gráfico de barras: pessoal e direito de imagem sobre a receita dos 
 resources: [previa.png]
 ---
 
+[Read in English](../../../en/analyses/posts/2026-12-staff-revenue/index.html)
+
 ::: {.obs-tres-pontos}
 - Os 20 clubes da Série A gastaram 62% da receita com pessoal em 2025; sete ficaram em 70% ou mais.
 - Somar o direito de imagem lançado fora da linha de pessoal muda a ordem: o Santos sobe do 13º para o 3º lugar.

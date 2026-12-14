@@ -1,0 +1,99 @@
+---
+title: "Who spends most of their revenue on staff"
+description: "In the 2025 Série A, of every BRL 100 the clubs brought in, BRL 62 went on wages, payroll taxes and image rights. At seven clubs, the figure reached BRL 70 or more."
+date: 2026-12-13
+categories: [Club accounts]
+clubes: [atletico-mg, bahia, santos, fortaleza, flamengo, palmeiras, botafogo]
+temas: [futebol]
+base: "1.3.0"
+# Link preview: Chart 1 on a 1200 x 630 px card.
+image: previa.png
+image-alt: "Bar chart: staff costs and image rights as a share of revenue for the 20 Série A clubs in 2025, with seven clubs at 70% or more."
+resources: [previa.png]
+---
+
+[Leia em português](../../../../analises/posts/2026-12-pessoal-receita/index.html)
+
+::: {.obs-tres-pontos}
+- The 20 Série A clubs spent 62% of their revenue on staff in 2025; seven reached 70% or more.
+- Adding the image rights recorded outside the staff costs line changes the order: Santos rises from 13th to 3rd.
+- In Série B, eight of 17 clubs spent more on staff than they brought in without player sales.
+:::
+
+Every season ends with the same question: how much did the squad cost? The short answer is in the financial statements, on the staff costs line. The useful answer comes when that spending is divided by revenue. It is the simplest way to see how much is left for everything else: facilities, the academy, interest and signings.
+
+I ran this calculation for the 20 clubs in the 2025 Série A, using the statements for the 2025 financial year, the latest already published. I added up wages, payroll taxes, benefits and image rights and divided them by comparable revenue, which leaves out player sales.
+
+Together, the clubs brought in BRL 10.75 billion and spent BRL 6.64 billion on staff, which comes to 62%. Half of the clubs spent 66% or more.
+
+## Who is at the top
+
+Seven clubs were at 70% or more: Atlético-MG (82%), Bahia (79%), Santos (78%), Ceará (77%), Sport (75%), Vasco (71%) and Vitória (70%). At Atlético-MG, BRL 18 of every BRL 100 was left to pay for everything else.
+
+**Chart 1. Staff costs and image rights as a share of revenue, Série A 2025**
+
+{{< include _grafico-ranking.md >}}
+
+At the other end are RB Bragantino (45%), Mirassol (47%) and Flamengo (50%). Flamengo had the biggest wage bill in the Série A, BRL 786 million, but also the biggest revenue, BRL 1.57 billion. A high wage bill is not a problem on its own. The problem is a high wage bill for the revenue the club has.
+
+The chart below shows this: each dot is a club, and the diagonal lines mark 50%, 70% and 100% of revenue. Clubs above the 70% line spend more than that, whether their wage bill is large or small.
+
+**Chart 2. Staff spending and revenue, Série A 2025 (BRL millions)**
+
+{{< include _grafico-dispersao.md >}}
+
+## Image rights change the order
+
+Some clubs pay part of their players' salaries as image rights. Many record this amount on the staff costs line. Others put it on a separate line.
+
+Looking only at the staff costs line, Santos is at 57% and Fortaleza at 46%. Santos recorded BRL 102 million in "image rights and arena" outside that line, and Fortaleza BRL 64 million in image rights. With those added, Santos reaches 78% and rises from 13th to 3rd. Fortaleza reaches 69% and rises from 19th to 8th.
+
+**Chart 3. Place in the ranking without and with image rights**
+
+{{< include _grafico-posicoes.md >}}
+
+That is why, in this piece, image rights count as staff costs, wherever they sit in the statements.
+
+## Pitch and books
+
+The four clubs relegated in 2025 were Ceará, Fortaleza, Juventude and Sport. Three of them are among the eight that committed the largest share of revenue. Flamengo and Palmeiras (57%), the top two in the table, are among the seven that committed the least.
+
+**Chart 4. Final position in the Brasileirão and staff costs as a share of revenue, 2025**
+
+{{< include _grafico-campo.md >}}
+
+This does not prove that a high wage bill sinks a club. Bahia finished 7th and Atlético-MG 11th, even though they were among the biggest spenders, and Juventude went down spending 54%. It shows that revenue matters as much as spending: clubs that bring in more can pay more without reaching the limit.
+
+## What if signings are included?
+
+When a club buys a player, the fee does not become an expense all at once. It is spread over the length of the contract, as amortisation of player registrations. Adding that amortisation to staff costs gives the squad cost, the figure that financial sustainability rules, such as UEFA's and the CBF's, usually limit.
+
+On this measure, which can be calculated for 17 of the 20 clubs, three go above 100%: Bahia (116%), Atlético-MG (107%) and Botafogo (105%). Botafogo rises from 9th to 3rd, because it recorded BRL 237 million of amortisation in 2025, more than a third of its comparable revenue.
+
+**Chart 5. Squad cost as a share of revenue, Série A 2025 (17 clubs)**
+
+{{< include _grafico-elenco.md >}}
+
+Player sales help close the gap. Botafogo recorded BRL 746 million of revenue from player transfers in 2025. With that revenue in the denominator, the club's staff costs fall from 68% to 32% of what came in. It is money that really came in, but it does not repeat every year on the same scale.
+
+## In Série B, the numbers don't add up
+
+Of the 17 clubs with data, eight spent more on staff than they brought in without player sales. Nine of the 17 spent 96% or more.
+
+Part of this is the price of relegation. Atlético-GO played in the Série A in 2024, with 46% of its revenue going on staff. After going down, its revenue fell from BRL 103 million to BRL 34 million, while its wage bill rose from BRL 48 million to BRL 56 million. With player sales added to revenue, only two of the 12 clubs with that information remain above 100%: América-MG and Chapecoense.
+
+**Chart 6. Staff costs as a share of revenue, Série B 2025: bar without player sales, dot with them**
+
+{{< include _grafico-serie-b.md >}}
+
+## What these numbers do not show
+
+- **Accounting classification:** what goes into "staff costs" varies. Some clubs include administrative staff, others only football. Bonuses, signing-on fees and payments to player agencies sometimes appear on other lines and were left out.
+- **Santos:** the statement combines image rights and the arena on a single line of BRL 102 million, and the two parts cannot be separated. Without that line, the club is at 57%.
+- **Grêmio and Juventude:** both record image rights on a line that mixes federations, prize money and sports equipment (BRL 111 million at Grêmio and BRL 27 million at Juventude), and it cannot be separated. Their figures are below the real ones.
+- **A single year:** a big sale or a wage bill swollen by contract terminations changes the picture from one year to the next.
+- **CBF rule:** the financial sustainability system limits squad cost with a wider denominator than the one used here, so these percentages do not say who complies with the rule.
+
+**Method.** 2025 financial year, 20 Série A clubs, all with full annual statements. Staff costs plus image rights printed outside the staff costs line, divided by recurring revenue, excluding player sales. In Série B, 17 clubs; CRB was left out because the fall in its staff costs line, from BRL 31.5 million to BRL 0.8 million, looks like a change in classification. Amortisation was left out of the main ranking because full data exists for 17 of the 20 clubs.
+
+{{< include ../../_footer.qmd >}}
