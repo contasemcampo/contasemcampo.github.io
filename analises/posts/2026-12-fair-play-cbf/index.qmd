@@ -1,0 +1,91 @@
+---
+title: "Quem passaria no fair play financeiro da CBF"
+description: "Se a regra de sustentabilidade da CBF valesse sobre os balanços de 2025, nenhum clube da Série A passaria do limite de 90% para o elenco. A dívida de curto prazo é outra história."
+date: 2026-12-15
+categories: [Dívidas e financiamento]
+clubes: [fortaleza, vasco, gremio, botafogo, santos, bahia, atletico-mg, cruzeiro, flamengo, palmeiras]
+temas: [futebol]
+base: "1.3.0"
+# Prévia do link compartilhado: o Gráfico 3 (placar) num cartão de 1200 x 630 px.
+image: previa.png
+image-alt: "Quadro com os 20 clubes da Série A de 2025 e três testes da regra da CBF; só quatro clubes ficam dentro dos três limites finais."
+resources: [previa.png]
+---
+
+::: {.obs-tres-pontos}
+- Pela conta da CBF, nenhum clube da Série A gastou mais de 90% com o elenco em 2025. Cinco passaram dos 70% que valem a partir de 2028.
+- A dívida de curto prazo pesa mais: 9 de 19 clubes ficaram acima do limite de 70% de 2026, e 15 acima dos 45% que valem em 2029.
+- Na Série B, sete de 17 clubes passaram de 90% com o elenco.
+:::
+
+A CBF apresentou em novembro de 2025 o seu Sistema de Sustentabilidade Financeira, o fair play financeiro do futebol brasileiro, e publicou o regulamento em dezembro. A regra olha para quatro coisas: quanto o clube gasta com o elenco, quanto deve no curto prazo, se fecha as contas no azul e se paga as dívidas em dia.
+
+A pergunta desta coluna é simples: se a regra valesse sobre os balanços de 2025, quem estaria fora? A resposta é uma simulação. Os balanços não trazem os números exatamente como a CBF vai pedir, e a própria regra começa de forma educativa. Mas a simulação mostra onde está o aperto.
+
+## O que a regra mede
+
+O primeiro teste é o custo do elenco: salários, encargos, benefícios e amortização dos direitos de atletas de jogadores e comissão técnica, comparados com as receitas do clube. O limite é de 90% em 2026 e de 80% em 2027. A partir de 2028, cai para 70% na Série A e fica em 80% na Série B.
+
+O denominador da CBF é mais largo do que o que usei na coluna de 13/12. Além da receita recorrente, entram a média de três anos do resultado com venda de jogadores e os aportes de capital dos donos. Isso favorece clubes que vendem muito e SAFs que recebem dinheiro dos controladores.
+
+O segundo teste é a dívida de curto prazo: o que vence em até 12 meses, menos o caixa, comparado com as receitas. O limite é de 70% em 2026 e cai até 45% a partir de 2029.
+
+O terceiro é o equilíbrio: a soma dos resultados de três anos não pode ter déficit maior que R$ 30 milhões na Série A (ou 2,5% da receita, o que for maior), a não ser que os donos cubram a diferença com aportes. O quarto, as dívidas em atraso com outros clubes, funcionários e governo, não aparece nos balanços e ficou de fora.
+
+Nos primeiros anos, a aplicação é sobretudo educativa: quem passar do limite recebe advertência. As punições, que vão de multa e retenção de receitas até perda de pontos, valem a partir das contas de 2027.
+
+## O elenco cabe, pela conta da CBF
+
+Fiz a conta para os 20 clubes da Série A com as demonstrações de 2025. Ninguém passou de 90%. O maior foi o Fortaleza, com 80%, seguido de Vasco (77%), Grêmio (74%), Botafogo (73%) e Santos (73%). Esses cinco ficariam acima do limite de 70% que vale para a Série A em 2028.
+
+**Gráfico 1. Custo do elenco sobre as receitas da regra da CBF, Série A 2025**
+
+{{< include _grafico-elenco.md >}}
+
+O ponto vazado mostra a mesma conta só com a receita recorrente, sem vendas e sem aportes. A distância entre a barra e o ponto é o efeito do denominador da CBF. O Bahia sai de 116% para 68% porque os donos da SAF aportaram R$ 257 milhões em 2025. O Atlético-MG sai de 107% para 65%, com R$ 105 milhões de aporte e uma média de R$ 193 milhões em vendas. O Cruzeiro, de 87% para 69%.
+
+No conjunto, os 20 clubes gastaram R$ 8,68 bilhões com o elenco, 64% das receitas pela conta da CBF.
+
+## O aperto está na dívida de curto prazo
+
+Aqui o quadro muda. Dos 19 clubes com caixa informado, nove ficaram acima de 70%, o limite de 2026. O Atlético-MG tem dívidas de curto prazo, já descontado o caixa, que equivalem a duas vezes as receitas do ano. Botafogo (144%), Sport (115%), São Paulo (105%) e Grêmio (105%) também passam de 100%.
+
+**Gráfico 2. Dívida de curto prazo menos o caixa, sobre as receitas, Série A 2025**
+
+{{< include _grafico-curto.md >}}
+
+Pelo limite final, de 45%, só quatro clubes ficariam dentro: Palmeiras (35%), Flamengo (26%), RB Bragantino (23%) e Juventude, que tem mais caixa do que dívidas de curto prazo.
+
+## Os três testes juntos
+
+Somando os três testes numéricos, pelos limites finais, só Flamengo, Palmeiras, RB Bragantino e Juventude passariam em todos. O Mirassol passa no do elenco, mas a base não tem o caixa do clube nem três anos de resultado.
+
+**Gráfico 3. Série A 2025 nos três testes numéricos da CBF, pelos limites finais**
+
+{{< include _grafico-placar.md >}}
+
+Fortaleza, Vasco, Botafogo e Santos ficariam acima nos três. No resultado, dez clubes tiveram déficit de três anos acima da tolerância mesmo contando os aportes. O Bahia teve prejuízo de R$ 467 milhões em 2023 a 2025, mas recebeu R$ 447 milhões de aportes no período e por isso fica dentro. O Atlético-MG recebeu R$ 751 milhões e não cobriu o prejuízo de R$ 1,30 bilhão.
+
+## Na Série B, o elenco já não cabe
+
+Na Série B o problema é o elenco. Sete de 17 clubes passaram de 90% mesmo com vendas e aportes no denominador: Chapecoense (195%), América-MG (180%), Goiás (168%), Atlético-GO (118%), Avaí (108%), Botafogo-SP (100%) e Vila Nova (91%). Os mesmos sete ficariam acima dos 80% que valem para a Série B a partir de 2027.
+
+**Gráfico 4. Custo do elenco sobre as receitas da regra da CBF, Série B 2025**
+
+{{< include _grafico-serie-b.md >}}
+
+A dívida de curto prazo é menor na Série B: a mediana fica em 38%, contra 69% na Série A. Seis clubes passam de 70%.
+
+## O que esses números não mostram
+
+- **Simulação, não enquadramento:** a CBF vai apurar os números com informações que os balanços não trazem. Os percentuais aqui não dizem quem será punido.
+- **Quem entra no custo do elenco:** a regra conta jogadores e comissão técnica principal. Nos balanços, a linha de pessoal de muitos clubes inclui o quadro administrativo, o que deixa a conta aqui mais alta que a da CBF. Ceará, Sport e Mirassol não têm a amortização de atletas separada, o que deixa a conta deles mais baixa.
+- **Venda de jogadores:** a regra usa o resultado líquido com transferências. Usei a receita bruta com venda de atletas, média dos anos disponíveis entre 2023 e 2025, o que deixa o denominador maior que o da CBF.
+- **Dívida de curto prazo:** usei todo o passivo circulante. A CBF define uma lista própria de obrigações, que pode deixar de fora itens como receitas antecipadas.
+- **Resultado em três anos:** a regra desconta investimentos em base, futebol feminino e infraestrutura, que os balanços não separam. Os aportes só entram quando a base os registra.
+- **Calendário dos limites:** sigo o Guia da CBF publicado em dezembro de 2025. A apresentação de novembro trazia outro calendário para os limites do elenco e da dívida.
+- **Chapecoense:** a receita recorrente de R$ 19 milhões é baixa para um clube da Série B e pode refletir classificação contábil.
+
+**Método.** Exercício 2025, 20 clubes da Série A e 17 da Série B (o CRB ficou de fora, como na coluna de 13/12). Custo do elenco: pessoal mais direito de imagem e amortização de atletas impressos fora da linha de pessoal. Denominador: receita recorrente de 2025, média 2023–2025 da receita com venda de atletas e aportes em dinheiro de 2025. Dívida de curto prazo: passivo circulante menos o caixa no fim do ano, sobre as receitas sem os aportes. Resultado: soma do resultado líquido de 2023 a 2025, mais os aportes do período quando o déficit passa da tolerância. Regras conforme o Guia para o novo Sistema de Sustentabilidade Financeira da CBF (dezembro de 2025).
+
+{{< include ../../_rodape.qmd >}}
