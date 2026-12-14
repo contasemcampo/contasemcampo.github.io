@@ -33,8 +33,9 @@ website:
   description: "Análises, comparativos e números sobre as finanças do futebol brasileiro."
   favicon: assets/favicon.svg
   # Imagem que aparece quando um link do site é compartilhado (WhatsApp, X,
-  # LinkedIn). 1200 x 630 px. Um texto pode ter a sua: `image:` no front matter.
-  image: assets/previa.png
+  # LinkedIn). 1200 x 630 px. Endereço completo: um caminho relativo seria
+  # lido a partir de cada página. Um texto pode ter a sua: `image:` no front matter.
+  image: https://contasemcampo.github.io/assets/previa.png
   image-alt: "Contas em Campo: entenda o dinheiro por trás do futebol."
   open-graph: true
   twitter-card:
