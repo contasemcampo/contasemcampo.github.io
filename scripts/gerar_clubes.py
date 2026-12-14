@@ -55,7 +55,7 @@ TXT = {
         "entidade_assoc": "Associação (clube sem dono)",
         "divisoes": "Divisões disputadas",
         "retrato": lambda ano: f"Retrato de {ano}",
-        "retrato_nota": "Último exercício publicado. Valores em R$ milhões nominais.",
+        "retrato_nota": "Último exercício publicado. Valores em R$ milhões nominais, arredondados para o milhão mais próximo.",
         "evolucao": "Evolução",
         "evolucao_nota": "Ponto cheio: a entidade que publicou era SAF. Ponto vazado: associação ou outra forma jurídica.",
         "tabela": "Ano a ano",
@@ -107,7 +107,7 @@ TXT = {
         "entidade_assoc": "Member-owned association",
         "divisoes": "Divisions played",
         "retrato": lambda ano: f"Snapshot of {ano}",
-        "retrato_nota": "Latest published financial year. Values in nominal BRL millions.",
+        "retrato_nota": "Latest published financial year. Values in nominal BRL millions, rounded to the nearest million.",
         "evolucao": "Over time",
         "evolucao_nota": "Filled dot: the reporting entity was an SAF. Hollow dot: association or other legal form.",
         "tabela": "Year by year",
@@ -185,10 +185,16 @@ def fmt(v: float | None, formato: str, lang: str) -> str:
         return n(v, 2)
     if formato in ("pessoas", "inteiro"):
         return n(v, 0)
-    # Sinal antes da moeda: "-R$ 79,4 mi", não "R$ -79,4 mi".
-    texto = n(abs(v), 1)
-    sinal = "-" if v < 0 and texto not in ("0", "0,0", "0.0") else ""
-    return f"{sinal}{t['moeda']} {texto} {t['mi']}"
+    # Valores em R$ milhões inteiros, arredondados meio para cima
+    # (79,4 -> 79; 0,5 -> 1). Sinal antes da moeda: "-R$ 79 mi".
+    # Valor diferente de zero que arredonda para zero vira "< R$ 1 mi"
+    # (ou "> -R$ 1 mi", se negativo), para não parecer zero de verdade.
+    inteiro = math.floor(abs(v) + 0.5)
+    if inteiro == 0 and v != 0:
+        return (f"&gt; -{t['moeda']} 1 {t['mi']}" if v < 0
+                else f"&lt; {t['moeda']} 1 {t['mi']}")
+    sinal = "-" if v < 0 and inteiro > 0 else ""
+    return f"{sinal}{t['moeda']} {n(inteiro, 0)} {t['mi']}"
 
 
 def front_matter(arquivo: Path) -> dict:
@@ -366,7 +372,7 @@ def pagina_clube(c: dict, linhas: list[dict], inds: dict, analises: list[dict],
         v = numero(ultimo.get(campo, ""))
         if v is None:
             continue
-        classe = " obs-negativo" if v < 0 and fmto(campo) in ("rs",) else ""
+        classe = " obs-negativo" if fmt(v, fmto(campo), lang).startswith("-") else ""
         cartoes.append(f'<div class="obs-cartao"><span class="obs-cartao-rotulo">{rot(campo)}</span>'
                        f'<span class="obs-num{classe}">{fmt(v, fmto(campo), lang)}</span></div>')
     notas = []

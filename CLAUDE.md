@@ -50,6 +50,10 @@ Tudo que é gerado (`dados/`, `graficos/`, `_gerado/`, `clubes/*/index.qmd`,
 - Os SVGs não têm valor em texto (sem tooltip, sem rótulo de dado); as
   coordenadas são arredondadas ao pixel. Quem quiser estimar um valor pela
   escala consegue, como em qualquer gráfico.
+- Tabelas e cartões das páginas de clube mostram R$ em milhões inteiros
+  (`fmt()` em `scripts/gerar_clubes.py`): "-R$ 79 mi"; valor diferente de
+  zero abaixo de meio milhão sai como "< R$ 1 mi" (ou "> -R$ 1 mi").
+  Porcentagens e múltiplos seguem com uma ou duas casas.
 - Para mudar cor ou espessura: `theme/base.scss`, seção "Gráficos em SVG".
   Para mudar textos do Compare: `TEXTOS` em `assets/compare.js`.
 
