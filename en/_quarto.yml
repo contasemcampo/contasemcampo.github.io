@@ -7,6 +7,8 @@ project:
     - "analyses/**/*.qmd"
     - "clubs/**/*.qmd"
     - "!clubs/_texts/"
+  resources:
+    - assets/previa.png
 
 lang: en
 language:
@@ -18,7 +20,13 @@ website:
   site-url: "https://contasemcampo.github.io/en/"
   description: "Analysis, comparisons and figures on the finances of Brazilian football."
   favicon: ../assets/favicon.svg
+  # Link preview image (WhatsApp, X, LinkedIn), 1200 x 630 px, kept inside
+  # en/ so its address stays under /en/. A post can set its own `image:`.
+  image: assets/previa.png
+  image-alt: "Contas em Campo: understand the money behind the game."
   open-graph: true
+  twitter-card:
+    card-style: summary_large_image
   page-navigation: false
   navbar:
     logo: ../assets/marca.svg

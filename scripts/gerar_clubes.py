@@ -228,6 +228,27 @@ def indice_analises() -> list[dict]:
     return itens
 
 
+MESES = {
+    "pt": ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho",
+           "agosto", "setembro", "outubro", "novembro", "dezembro"],
+    "en": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+}
+
+
+def data_legivel(iso: str, lang: str) -> str:
+    """Escreve uma data AAAA-MM-DD como no resto do site.
+
+    Português por extenso ("13 de dezembro de 2026"), como nas listas de
+    análises; inglês abreviado ("Dec 13, 2026"), como no Compare. Se o texto
+    não for uma data nesse formato, devolve-o como veio.
+    """
+    m = re.fullmatch(r"(\d{4})-(\d{2})-(\d{2})", str(iso).strip())
+    if not m or not 1 <= int(m.group(2)) <= 12:
+        return str(iso)
+    ano, mes, dia = int(m.group(1)), MESES[lang][int(m.group(2)) - 1], int(m.group(3))
+    return f"{dia} de {mes} de {ano}" if lang == "pt" else f"{mes} {dia}, {ano}"
+
+
 def cor_texto(hexa: str) -> str:
     """Escolhe branco ou quase-preto para o texto sobre a cor de fundo do medalhão."""
     h = hexa.lstrip("#")
@@ -387,7 +408,7 @@ def pagina_clube(c: dict, linhas: list[dict], inds: dict, analises: list[dict],
                  key=lambda a: a["date"], reverse=True)
     pref = "../../" if lang == "pt" else "../../"
     lista_rel = ("<ul class='obs-lista-analises'>" + "".join(
-        f"<li><a href='{pref}{a['href']}'>{a['title']}</a> <span class='obs-ui'>{a['date']}</span></li>" for a in rel)
+        f"<li><a href='{pref}{a['href']}'>{a['title']}</a> <span class='obs-ui'>{data_legivel(a['date'], lang)}</span></li>" for a in rel)
         + "</ul>") if rel else f"<p class='obs-vazio'>{t['sem_analises']}</p>"
 
     # Entidade paralela: a associação que continua publicando depois da SAF.
@@ -489,7 +510,7 @@ description: "{desc}"
 
 ```{{=html}}
 {tabela_fontes}
-<p class="obs-indicador-nota">{t['fontes_nota']} {t['versao'](versao['versao'], versao['data'])} <a href="{t['como']}">{t['como_link']}</a>.</p>
+<p class="obs-indicador-nota">{t['fontes_nota']} {t['versao'](versao['versao'], data_legivel(versao['data'], lang))} <a href="{t['como']}">{t['como_link']}</a>.</p>
 ```
 
 ## {t['falta']}

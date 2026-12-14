@@ -19,6 +19,7 @@ project:
   resources:
     - graficos/
     - assets/compare.js
+    - assets/previa.png
     - .nojekyll
 
 lang: pt-BR
@@ -31,7 +32,13 @@ website:
   site-url: "https://contasemcampo.github.io/"
   description: "Análises, comparativos e números sobre as finanças do futebol brasileiro."
   favicon: assets/favicon.svg
+  # Imagem que aparece quando um link do site é compartilhado (WhatsApp, X,
+  # LinkedIn). 1200 x 630 px. Um texto pode ter a sua: `image:` no front matter.
+  image: assets/previa.png
+  image-alt: "Contas em Campo: entenda o dinheiro por trás do futebol."
   open-graph: true
+  twitter-card:
+    card-style: summary_large_image
   page-navigation: false
   navbar:
     logo: assets/marca.svg

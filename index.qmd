@@ -1,6 +1,11 @@
 ---
 title: "Contas em Campo"
-pagetitle: "Contas em Campo — Entenda o dinheiro por trás do futebol"
+# A aba já recebe " – Contas em Campo" do site; o nome não se repete aqui.
+pagetitle: "Entenda o dinheiro por trás do futebol"
+open-graph:
+  title: "Contas em Campo — Entenda o dinheiro por trás do futebol"
+twitter-card:
+  title: "Contas em Campo — Entenda o dinheiro por trás do futebol"
 page-layout: full
 title-block-banner: false
 # Sem o bloco de título do Quarto: o H1 da página é o da capa abaixo.

@@ -6,6 +6,10 @@ categories: [Contas dos clubes]
 clubes: [atletico-mg, bahia, santos, fortaleza, flamengo, palmeiras, botafogo]
 temas: [futebol]
 base: "1.3.0"
+# Prévia do link compartilhado: o Gráfico 1 num cartão de 1200 x 630 px.
+image: previa.png
+image-alt: "Gráfico de barras: pessoal e direito de imagem sobre a receita dos 20 clubes da Série A em 2025, com sete clubes em 70% ou mais."
+resources: [previa.png]
 ---
 
 ::: {.obs-tres-pontos}

@@ -1,6 +1,11 @@
 ---
 title: "Contas em Campo"
-pagetitle: "Contas em Campo — The money behind Brazilian football"
+# The tab already gets " – Contas em Campo" from the site; no repeat here.
+pagetitle: "The money behind Brazilian football"
+open-graph:
+  title: "Contas em Campo — The money behind Brazilian football"
+twitter-card:
+  title: "Contas em Campo — The money behind Brazilian football"
 page-layout: full
 title-block-banner: false
 # Sem o bloco de título do Quarto: o H1 da página é o da capa abaixo.
