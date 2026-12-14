@@ -185,7 +185,10 @@ def fmt(v: float | None, formato: str, lang: str) -> str:
         return n(v, 2)
     if formato in ("pessoas", "inteiro"):
         return n(v, 0)
-    return f"{t['moeda']} {n(v, 1)} {t['mi']}"
+    # Sinal antes da moeda: "-R$ 79,4 mi", não "R$ -79,4 mi".
+    texto = n(abs(v), 1)
+    sinal = "-" if v < 0 and texto not in ("0", "0,0", "0.0") else ""
+    return f"{sinal}{t['moeda']} {texto} {t['mi']}"
 
 
 def front_matter(arquivo: Path) -> dict:

@@ -49,7 +49,10 @@ def rotulo_eixo(v: float, formato: str, lang: str) -> str:
     """Formata um valor de marcação do eixo, no mesmo padrão do site."""
     pt = lang == "pt"
     if formato in ("rs", "rs_ponto"):
-        return ("R$ " if pt else "BRL ") + numero_local(v, 1, lang) + (" mi" if pt else " m")
+        # Sinal antes da moeda: "-R$ 20 mi", não "R$ -20 mi".
+        texto = numero_local(abs(v), 1, lang)
+        sinal = "-" if v < 0 and texto != "0" else ""
+        return sinal + ("R$ " if pt else "BRL ") + texto + (" mi" if pt else " m")
     if formato == "fracao":
         return numero_local(v * 100, 1, lang) + "%"
     if formato == "pct":
