@@ -30,6 +30,9 @@ TAMANHOS = {
 }
 MINI = {"w": 340, "h": 180, "esq": 74, "dir": 14, "topo": 8, "base": 24}
 ALTURA_BARRA = 22
+# Altura de cada barra do ranking do Compare, por tamanho. O ranking tem todos
+# os clubes do ano (às vezes mais de 70) e ficava alto demais com 22.
+ALTURA_BARRA_RANKING = {"largo": 15, "estreito": 18}
 
 
 def numero_local(x: float, casas: int, lang: str) -> str:
@@ -209,25 +212,29 @@ def ranking(barras: list[dict], formato: str, lang: str, rotulo: str,
     """
     t = TAMANHOS[tamanho]
     w = t["w"]
-    esq, dir_, topo, base = t["rank_esq"], 24, 8, 30
-    h = max(160, len(barras) * ALTURA_BARRA + topo + base)
+    alt = ALTURA_BARRA_RANKING[tamanho]
+    # Marcações do eixo em cima e embaixo: o ranking pode rolar dentro da
+    # página, e a escala fica visível de saída.
+    esq, dir_, topo, base = t["rank_esq"], 24, 26, 30
+    h = max(160, len(barras) * alt + topo + base)
     valores = [b["valor"] for b in barras] + [0.0]
     lo, hi = dominio_redondo(min(valores), max(valores))
     x = Escala(lo, hi, esq, w - dir_)
     partes = [_abre_svg(w, h, "obs-g-ranking", rotulo)]
     for tk in marcas(lo, hi, 5 if tamanho == "largo" else 3):
         px = x(tk)
+        texto = escape(rotulo_eixo(tk, formato, lang))
         partes.append(f'<line class="obs-g-grade" x1="{px}" x2="{px}" y1="{topo}" y2="{h - base}"/>')
-        partes.append(f'<text class="obs-g-eixo" x="{px}" y="{h - base + 18}" text-anchor="middle">'
-                      f'{escape(rotulo_eixo(tk, formato, lang))}</text>')
+        partes.append(f'<text class="obs-g-eixo" x="{px}" y="{topo - 9}" text-anchor="middle">{texto}</text>')
+        partes.append(f'<text class="obs-g-eixo" x="{px}" y="{h - base + 18}" text-anchor="middle">{texto}</text>')
     x0 = x(0)
     for i, b in enumerate(barras):
-        y0 = topo + i * ALTURA_BARRA
+        y0 = topo + i * alt
         xv = x(b["valor"])
         partes.append(
             f'<g class="obs-g-barra" data-clube="{escape(b["slug"])}"><title>{escape(b["nome"])}</title>'
-            f'<rect x="{min(x0, xv)}" y="{y0 + 1}" width="{max(abs(xv - x0), 1)}" height="{ALTURA_BARRA - 2}"/>'
-            f'<text class="obs-g-eixo" x="{esq - 6}" y="{y0 + ALTURA_BARRA // 2}" dy="0.32em" text-anchor="end">'
+            f'<rect x="{min(x0, xv)}" y="{y0 + 1}" width="{max(abs(xv - x0), 1)}" height="{alt - 2}"/>'
+            f'<text class="obs-g-eixo" x="{esq - 6}" y="{y0 + alt // 2}" dy="0.32em" text-anchor="end">'
             f'{escape(b["nome"])}</text></g>')
     partes.append(f'<line class="obs-g-zero" x1="{x0}" x2="{x0}" y1="{topo}" y2="{h - base}"/>')
     partes.append("</svg>")

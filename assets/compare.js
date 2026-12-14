@@ -129,7 +129,7 @@
   const avisosBox = el("div");
   const selAno = el("select", { "aria-label": T.ano });
   const tituloRanking = el("h3");
-  const figRanking = el("figure", { class: "obs-figura" });
+  const figRanking = el("figure", { class: "obs-figura obs-ranking-janela", tabindex: "0" });
   const versaoTxt = el("span", { class: "obs-ui obs-versao", texto: T.versao(M.versao, data(M.data)) });
   const copiar = el("button", { type: "button", class: "obs-botao", texto: T.copiarLink });
   const relacionadas = el("section", { class: "obs-relacionadas" });
@@ -191,6 +191,18 @@
       n.t.setAttribute("y", y);
       anterior = y;
     }
+    if (alvo === figRanking) rolarAteDestaque();
+  }
+
+  /** Rola a janela do ranking (só ela, não a página) até o clube destacado mais alto. */
+  function rolarAteDestaque() {
+    const barras = [...figRanking.querySelectorAll(".obs-g-barra[data-slot] rect")];
+    if (!barras.length || figRanking.scrollHeight <= figRanking.clientHeight) return;
+    const caixa = figRanking.getBoundingClientRect();
+    const topo = Math.min(...barras.map(r => r.getBoundingClientRect().top)) - caixa.top + figRanking.scrollTop;
+    const fundo = Math.max(...barras.map(r => r.getBoundingClientRect().bottom)) - caixa.top + figRanking.scrollTop;
+    const visivel = topo >= figRanking.scrollTop && fundo <= figRanking.scrollTop + figRanking.clientHeight;
+    if (!visivel) figRanking.scrollTop = Math.max(0, topo - figRanking.clientHeight / 4);
   }
 
   const tamanho = () => (raiz.clientWidth || window.innerWidth) < LARGURA_ESTREITA ? "estreito" : "largo";
@@ -299,6 +311,7 @@
     selAno.replaceChildren(...indicador.anos.map(a => new Option(String(a), String(a))));
     selAno.value = String(ano);
     tituloRanking.textContent = `${T.ranking(ano)}: ${minuscula(indicador.rotulo)}`;
+    figRanking.setAttribute("aria-label", tituloRanking.textContent);
     mostrarSvg(figRanking, `ranking/${indicador.campo}-${ano}-${tam}.svg`);
     desenharAvisos();
     desenharRelacionadas();

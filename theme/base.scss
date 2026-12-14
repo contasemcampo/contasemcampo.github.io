@@ -307,6 +307,14 @@ dl.obs-glossario dd { margin: 0.2rem 0 0; max-width: 68ch; }
 [data-slot="3"] { --cor: var(--obs-s3); }
 [data-slot="4"] { --cor: var(--obs-s4); }
 .obs-g-barra rect { fill: var(--obs-muted); fill-opacity: 0.35; }
+.obs-g-ranking .obs-g-barra .obs-g-eixo { font-size: 11px; }
+// O ranking tem todos os clubes do ano: fica numa janela que rola por dentro,
+// para não ocupar várias telas. O Compare rola até o primeiro clube destacado.
+.obs-ranking-janela {
+  max-height: min(34rem, 70vh); overflow-y: auto; overscroll-behavior: contain;
+  border: 1px solid var(--obs-line); border-radius: 4px; padding: 0 0.4rem;
+}
+.obs-ranking-janela:focus-visible { outline: 2px solid var(--obs-chart); outline-offset: 2px; }
 .obs-g-barra[data-slot] rect { fill: var(--cor); fill-opacity: 1; }
 .obs-g-barra[data-slot] .obs-g-eixo { fill: currentColor; font-weight: 600; }
 // Páginas de clube: série de um clube
