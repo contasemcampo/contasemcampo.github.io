@@ -87,6 +87,14 @@ TXT = {
         "reapres_nota": "† O balanço do ano seguinte reapresentou ou reclassificou valores deste ano. A tabela mostra os valores publicados originalmente.",
         "reapres_rotulo": "valores reapresentados ou reclassificados no balanço seguinte",
         "indicadores": "Indicadores",
+        "campo": "Em campo",
+        "campo_intro": "Como o clube terminou a divisão que disputou em cada ano.",
+        "campo_col": {"ano": "Ano", "divisao": "Divisão", "posicao": "Posição", "pontos": "Pontos",
+                      "publico": "Público médio em casa"},
+        "campo_div": {"A": "Série A", "B": "Série B", "C": "Série C", "D": "Série D"},
+        "campo_sem_publico": "sem público",
+        "campo_nota": "Posição final e pontos na Série A ou B do ano. Traço quer dizer que o dado ainda não está na base, como nas Séries C e D.",
+        "campo_nota_publico": "Público médio em casa: média de pagantes em todos os jogos em casa na Série A, segundo o Transfermarkt; só há dado para a Série A de 2020 a 2024. Em 2020 os jogos foram sem público; em 2021 a média mistura jogos com e sem torcida; em 2024 a fonte cobre só parte da temporada.",
         "rolagem": lambda titulo: f"{titulo} (role para o lado para ver todas as colunas)",
         "sim": "sim", "nao": "não", "nd": "não identificado",
         "fontes_nota": "Fonte: de onde os valores do ano foram lidos — o balanço do próprio ano, a coluna comparativa do balanço seguinte ou uma publicação resumida. Limitação: a base registrou alguma limitação da fonte que atinge o ano (por exemplo, o balanço seguinte ainda não foi lido para conferir reapresentações); não é a opinião do auditor. Ajuste: algum valor passou por decisão metodológica registrada.",
@@ -151,6 +159,14 @@ TXT = {
         "reapres_nota": "† The following year's statements restated or reclassified figures for this year. The table shows the figures as originally published.",
         "reapres_rotulo": "figures restated or reclassified in the following year's statements",
         "indicadores": "Ratios",
+        "campo": "On the pitch",
+        "campo_intro": "Where the club finished in the division it played each year.",
+        "campo_col": {"ano": "Year", "divisao": "Division", "posicao": "Position", "pontos": "Points",
+                      "publico": "Average home attendance"},
+        "campo_div": {"A": "Série A", "B": "Série B", "C": "Série C", "D": "Série D"},
+        "campo_sem_publico": "no crowds",
+        "campo_nota": "Final position and points in that year's Série A or B. A dash means the figure is not yet in the dataset, as with Série C and D.",
+        "campo_nota_publico": "Average home attendance: average paying crowd across all home matches in Série A, according to Transfermarkt; there is data only for Série A from 2020 to 2024. In 2020 matches were played without crowds; in 2021 the average mixes matches with and without fans; in 2024 the source covers only part of the season.",
         "rolagem": lambda titulo: f"{titulo} (scroll sideways to see every column)",
         "sim": "yes", "nao": "no", "nd": "not identified",
         "fontes_nota": "Source: where the year's figures were read from — the year's own statement, the comparative column of the next statement, or a summary publication. Limitation: the dataset records a source limitation affecting the year (for example, the next statement has not yet been read to check for restatements); it is not the auditor's opinion. Adjusted: at least one value went through a recorded methodological decision.",
@@ -334,6 +350,66 @@ def regime_legivel(regime: str | None, lang: str) -> str:
     if not regime:
         return TXT[lang]["nd"]
     return TXT[lang].get(regime, regime)
+
+
+def ordinal(n: int, lang: str) -> str:
+    """Escreve a posição como ordinal: 8º em português, 8th em inglês."""
+    if lang == "pt":
+        return f"{n}º"
+    sufixo = "th" if 10 <= n % 100 <= 20 else {1: "st", 2: "nd", 3: "rd"}.get(n % 10, "th")
+    return f"{n}{sufixo}"
+
+
+def bloco_campo(linhas: list[dict], lang: str) -> str:
+    """Monta a seção "Em campo": divisão, posição, pontos e público por ano.
+
+    Usa só campos que já estão no ``painel.csv`` do site
+    (``posicao_na_divisao``, ``pontos_divisao`` e ``publico_medio_mandante``).
+    Série C e D ainda não têm posição e pontos na base e aparecem com traço.
+    A coluna de público só entra se o clube tiver algum ano com o dado.
+
+    Args:
+        linhas: linhas do painel do clube, em ordem de ano.
+        lang: "pt" ou "en".
+
+    Returns:
+        Markdown da seção, ou texto vazio se o clube não tiver posição nem pontos.
+    """
+    t = TXT[lang]
+    col = t["campo_col"]
+    tem = lambda campo: any(numero(l.get(campo, "")) is not None for l in linhas)
+    if not (tem("posicao_na_divisao") or tem("pontos_divisao")):
+        return ""
+    tem_pub = tem("publico_medio_mandante")
+    cab = (f"<th>{col['ano']}</th><th>{col['divisao']}</th>"
+           f"<th>{col['posicao']}</th><th>{col['pontos']}</th>")
+    if tem_pub:
+        cab += f"<th>{col['publico']}</th>"
+    corpo = ""
+    for l in linhas:
+        div = t["campo_div"].get(l.get("divisao_disputada") or "", "—")
+        pos = numero(l.get("posicao_na_divisao", ""))
+        pts = numero(l.get("pontos_divisao", ""))
+        cels = (f"<th>{l['ano']}</th><td>{div}</td>"
+                f"<td>{ordinal(int(pos), lang) if pos is not None else '—'}</td>"
+                f"<td>{fmt(pts, 'inteiro', lang)}</td>")
+        if tem_pub:
+            pub = numero(l.get("publico_medio_mandante", ""))
+            cels += f"<td>{t['campo_sem_publico'] if pub == 0 else fmt(pub, 'pessoas', lang)}</td>"
+        corpo += f"<tr>{cels}</tr>"
+    notas = t["campo_nota"] + (" " + t["campo_nota_publico"] if tem_pub else "")
+    tabela = rolagem(f'<table class="obs-tabela"><thead><tr>{cab}</tr></thead>'
+                     f'<tbody>{corpo}</tbody></table>', t["rolagem"](t["campo"]))
+    return f'''
+## {t["campo"]}
+
+{t["campo_intro"]}
+
+```{{=html}}
+{tabela}
+<p class="obs-indicador-nota">{notas}</p>
+```
+'''
 
 
 def bloco_alem(mods: list[dict], n_clubes_tr: int, lang: str) -> str:
@@ -607,6 +683,7 @@ description: "{desc}"
 ```
 
 {bloco_ind}
+{bloco_campo(linhas, lang)}
 {bloco_par}
 {bloco_alem(mods or [], n_clubes_tr, lang)}
 ## {t['analises']}

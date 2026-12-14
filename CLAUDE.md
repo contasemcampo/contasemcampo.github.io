@@ -103,3 +103,8 @@ os gráficos não renderizam, mas o build termina.
 - Português primeiro; inglês espelha estrutura, não exige tradução de todo post.
 - Estilo: tokens em `theme/*.scss`; nada de cores soltas em páginas.
 - Commits em português, explicando o porquê.
+- **Em campo** (`bloco_campo()` em `scripts/gerar_clubes.py`): divisão, posição
+  (`posicao_na_divisao`), pontos (`pontos_divisao`) e público médio em casa
+  (`publico_medio_mandante`, Transfermarkt, só Série A 2020–2024; 0 em 2020 vira
+  "sem público"). Séries C e D ainda sem posição e pontos na base: traço.
+  Clube sem nenhum ano com posição ou pontos não ganha a seção.
